@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    name: Design docs are in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Regenerate API spec, endpoint catalog, ERD diagrams, permission matrix
+        run: |
+          python3 docs/api/tools/build_openapi.py > docs/api/openapi.yaml
+          python3 docs/api/tools/gen_endpoints.py docs/api/openapi.yaml > docs/api/ENDPOINTS.md
+          python3 docs/erd/tools/sql_to_mermaid.py docs/erd/schema.sql > docs/erd/diagrams.md
+          python3 docs/rbac/tools/gen_matrix.py
+      - name: Fail if generated files were not committed
+        run: git diff --exit-code
+      - name: Lint OpenAPI
+        run: npx --yes @redocly/cli@latest lint docs/api/openapi.yaml
+
+  mobile:
+    name: Flutter analyze & test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
