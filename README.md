@@ -8,8 +8,26 @@ Single outlet at launch, multi-branch ready.
 
 | Path | Contents |
 |---|---|
-| `docs/` | Phase 0 design: requirements digest, ERD + MySQL schema, OpenAPI contract. Start at [`docs/README.md`](docs/README.md). |
+| [`docs/`](docs/README.md) | Phase 0 design: requirements, ERD + MySQL schema, OpenAPI contract, role × permission matrix, wireframes |
+| [`apps/mobile/`](apps/mobile/README.md) | **Flutter app** (Android / iOS / web) for owners, managers and floor staff. Runs today in demo mode. |
+| `apps/api/` | NestJS API (phase 1, not started) |
+| `apps/web/` | React web app (phase 1, not started) |
 
-## Stack (PRD v1.0 §14)
+## Stack
 
-React + TypeScript + shadcn/ui (web) · NestJS + TypeORM + MySQL 8 (API) · Redis + BullMQ · Socket.IO · LLM via backend tool-calling · Docker + Nginx.
+| Layer | Technology |
+|---|---|
+| Mobile app | Flutter 3.50 · Riverpod · go_router · Dio |
+| Web app | React + TypeScript + Tailwind + shadcn/ui (PRD §14) |
+| API | NestJS + TypeORM + MySQL 8, REST `/api/v1` |
+| Jobs / realtime | Redis + BullMQ · Socket.IO |
+| AI | LLM through backend tool-calling; forecasting service |
+| Deploy | Docker + Nginx |
+
+## Quick start (mobile demo)
+
+```bash
+cd apps/mobile && flutter pub get && flutter run
+```
+
+Sign in with any demo role (password `demo1234`) to see that role's tabs and permissions.

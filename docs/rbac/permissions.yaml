@@ -1,0 +1,162 @@
+# Smart Bakery AI — role × permission matrix (SOURCE OF TRUTH)
+#
+# Feeds: docs/rbac/PERMISSION_MATRIX.md, the backend seed (docs/rbac/seed/permissions.seed.json)
+#        and the Flutter constants (apps/mobile/lib/core/auth/permissions.g.dart).
+# Regenerate: python3 docs/rbac/tools/gen_matrix.py
+# The generator fails if a permission used in docs/api/openapi.yaml is missing here or vice versa.
+#
+# Role codes: OWNER, MANAGER, CASHIER, BAKER, INVENTORY, PURCHASE_MANAGER, ACCOUNTANT (PRD §3)
+# These are DEFAULTS for the system roles. The owner can create custom roles (roles.manage).
+# OWNER always receives every permission (enforced in code, not only by this file).
+
+roles:
+  OWNER:            {name: Owner / Super Admin, scope: all branches}
+  MANAGER:          {name: Manager,             scope: assigned branch}
+  CASHIER:          {name: Cashier,             scope: assigned branch}
+  BAKER:            {name: Baker / Production Staff, scope: assigned branch}
+  INVENTORY:        {name: Inventory Staff,     scope: assigned branch}
+  PURCHASE_MANAGER: {name: Purchase Manager,    scope: assigned branch}
+  ACCOUNTANT:       {name: Accountant,          scope: assigned branch}
+
+# role short codes used below
+# O=OWNER M=MANAGER C=CASHIER B=BAKER I=INVENTORY P=PURCHASE_MANAGER A=ACCOUNTANT
+permissions:
+  # ---------------- administration
+  users.view:              {roles: O M,           desc: "View staff accounts"}
+  users.manage:            {roles: O,             desc: "Create/disable users, assign roles, reset passwords"}
+  roles.view:              {roles: O M,           desc: "View roles and their permissions"}
+  roles.manage:            {roles: O,             desc: "Create custom roles and change role permissions"}
+  branches.manage:         {roles: O,             desc: "Create and edit branches"}
+  settings.view:           {roles: O M,           desc: "View business settings and notification rules"}
+  settings.manage:         {roles: O,             desc: "Change settings, units, taxes, thresholds, notification rules"}
+  audit.view:              {roles: O A,           desc: "Search the audit log"}
+  # ---------------- dashboard & reports
+  dashboard.view:          {roles: O M A,         desc: "Owner dashboard (sales, stock, expiry, wastage widgets)"}
+  dashboard.financials:    {roles: O A,           desc: "Profit KPIs and profit trend on the dashboard, field-level"}
+  reports.sales:           {roles: O M A,         desc: "Sales reports (daily, product-wise, hourly)"}
+  reports.purchase:        {roles: O M P A,       desc: "Purchase analytics"}
+  reports.production:      {roles: O M B,         desc: "Production yield and cost variance"}
+  reports.profitability:   {roles: O A,           desc: "Product contribution and margin report"}
+  reports.export:          {roles: O M A,         desc: "Export reports (CSV/XLSX/PDF)"}
+  # ---------------- catalog
+  catalog.view:            {roles: O M C B I P A, desc: "View products, variants, categories"}
+  catalog.manage:          {roles: O M,           desc: "Create/edit products, variants, categories"}
+  catalog.price_change:    {roles: O,             desc: "Change selling prices (audited, with reason)"}
+  # ---------------- POS & sales
+  pos.access:              {roles: O M C,         desc: "Open the POS, cash sessions, customer lookup"}
+  pos.cash_movement:       {roles: O M,           desc: "Pay-in / pay-out from the cash drawer"}
+  pos.sessions_view:       {roles: O M A,         desc: "View all cash sessions and variances"}
+  pos.price_override:      {roles: O M,           desc: "Rule: override a line price at the POS"}
+  sales.create:            {roles: O M C,         desc: "Create, hold and complete sales"}
+  sales.view:              {roles: O M C A,       desc: "View sales (cashiers see only their own)"}
+  sales.view_all:          {roles: O M A,         desc: "Rule: see every user's sales"}
+  sales.collect_payment:   {roles: O M C A,       desc: "Collect due payments on sales / customer accounts"}
+  sales.discount_override: {roles: O M,           desc: "Rule: discount above pos.maxDiscountPercent"}
+  sales.refund:            {roles: O M C,         desc: "Raise a refund / credit note"}
+  sales.refund_approve:    {roles: O M,           desc: "Approve refunds above threshold (not own)"}
+  sales.cancel:            {roles: O M,           desc: "Cancel a completed sale within the cancel window"}
+  custom_orders.view:      {roles: O M C B,       desc: "View custom cake orders"}
+  custom_orders.manage:    {roles: O M C,         desc: "Take, confirm, update custom orders"}
+  custom_orders.cancel:    {roles: O M,           desc: "Cancel custom orders and refund/forfeit advances"}
+  # ---------------- customers
+  customers.view:          {roles: O M C A,       desc: "View customer profiles and history"}
+  customers.manage:        {roles: O M C,         desc: "Create/edit customers, record feedback"}
+  customers.manage_credit: {roles: O A,           desc: "Rule: enable credit and set credit limits"}
+  customers.credit_view:   {roles: O M A,         desc: "Customer account statements"}
+  customers.loyalty_adjust: {roles: O M,          desc: "Manual loyalty point adjustments"}
+  customers.insights:      {roles: O M,           desc: "Customer segments and insights"}
+  # ---------------- inventory, expiry, wastage
+  inventory.view:          {roles: O M B I P A,   desc: "Stock levels, batches, ledger, reservations"}
+  inventory.manage_items:  {roles: O M I P,       desc: "Create/edit stock items and reorder settings"}
+  inventory.adjust:        {roles: O M I,         desc: "Raise stock adjustments"}
+  inventory.adjust_approve: {roles: O M,          desc: "Approve adjustments and stock-count variances"}
+  inventory.count:         {roles: O M I,         desc: "Physical stock counts"}
+  inventory.opening_stock: {roles: O,             desc: "Record opening stock at go-live"}
+  inventory.valuation:     {roles: O M A,         desc: "Inventory valuation"}
+  inventory.quarantine:    {roles: O M B I,       desc: "Quarantine an unsafe/suspect batch (food safety, so broad)"}
+  inventory.quarantine_release: {roles: O M,      desc: "Release a batch from quarantine"}
+  inventory.dispose:       {roles: O M I,         desc: "Dispose expired/unsafe stock"}
+  inventory.transfer:      {roles: O M I,         desc: "Inter-branch transfers (phase 7)"}
+  wastage.view:            {roles: O M B I A,     desc: "Wastage records and report"}
+  wastage.record:          {roles: O M C B I,     desc: "Record wastage (display, production, storage)"}
+  wastage.approve:         {roles: O M,           desc: "Rule: approve wastage above threshold"}
+
+  # ---------------- suppliers & purchasing
+  purchase.view:           {roles: O M I P A,     desc: "Suppliers, requisitions, POs, GRNs, price history"}
+  suppliers.manage:        {roles: O M P,         desc: "Create/edit suppliers and price lists"}
+  purchase.requisition:    {roles: O M B I P,     desc: "Raise purchase requisitions"}
+  purchase.create:         {roles: O M P,         desc: "Create/edit/submit/send purchase orders"}
+  purchase.approve:        {roles: O M,           desc: "Approve POs/requisitions, close short (not own)"}
+  purchase.cancel:         {roles: O M P,         desc: "Cancel purchase orders"}
+  purchase.receive:        {roles: O M I P,       desc: "Receive goods against a PO (GRN)"}
+  purchase.receive_without_po: {roles: O M,       desc: "Direct receipt without PO"}
+  purchase.return:         {roles: O M P,         desc: "Supplier returns"}
+  purchase.payables_view:  {roles: O M P A,       desc: "Payables, aging, supplier statements"}
+  purchase.pay:            {roles: O A,           desc: "Record supplier payments"}
+  purchase.pay_void:       {roles: O,             desc: "Void a supplier payment"}
+  # ---------------- recipes & production
+  recipes.view:            {roles: O M B,         desc: "View recipes and versions"}
+  recipes.manage:          {roles: O M B,         desc: "Create recipes and draft versions"}
+  recipes.approve:         {roles: O,             desc: "Activate a recipe version (changes costing)"}
+  recipes.view_cost:       {roles: O M A,         desc: "Recipe costing"}
+  production.view:         {roles: O M B I,       desc: "Production orders, batches, plan"}
+  production.plan:         {roles: O M B,         desc: "Create/edit/submit production orders"}
+  production.approve:      {roles: O M,           desc: "Approve or cancel production orders"}
+  production.execute:      {roles: O M B,         desc: "Start/complete production, record consumption and output"}
+  production.reverse:      {roles: O M,           desc: "Reverse a completed production batch"}
+  # ---------------- finance
+  finance.view:            {roles: O M A,         desc: "Expenses, receivables, day closings, payment accounts"}
+  finance.view_costs:      {roles: O M A,         desc: "Rule: see unit costs/COGS/margins on sales screens"}
+  finance.manage:          {roles: O A,           desc: "Manage payment accounts"}
+  finance.expense_create:  {roles: O M A,         desc: "Record expenses"}
+  finance.expense_void:    {roles: O A,           desc: "Void expenses"}
+  finance.reports:         {roles: O A,           desc: "P&L, cash flow, GST summary"}
+  finance.day_close:       {roles: O M A,         desc: "Close the business day"}
+  finance.day_reopen:      {roles: O,             desc: "Reopen a closed day"}
+  # ---------------- AI
+  ai.view:                 {roles: O M I P A,     desc: "AI summary, recommendations, forecasts"}
+  ai.chat:                 {roles: O M P A,       desc: "Use the AI assistant (tools still check each permission)"}
+  ai.financials:           {roles: O A,           desc: "AI profit analysis and product intelligence"}
+  ai.review:               {roles: O M,           desc: "Accept/reject AI recommendations"}
+  ai.execute:              {roles: O M,           desc: "Turn an accepted recommendation into a draft document"}
+  ai.admin:                {roles: O,             desc: "AI performance and model accuracy"}
+# Segregation-of-duties rules enforced in services (not expressible as plain grants)
+rules:
+  - id: SOD-1
+    text: The approver of a purchase order, requisition, stock adjustment, refund or production order must differ from its creator. OWNER is exempt. Violations return SELF_APPROVAL_NOT_ALLOWED.
+  - id: SOD-2
+    text: Purchase orders above setting purchase.ownerApprovalLimit can only be approved by OWNER.
+  - id: SOD-3
+    text: The person who records a supplier payment (purchase.pay) cannot be the person who received the goods for the same GRN, unless OWNER.
+  - id: SOD-4
+    text: Refunds above refund.approvalThreshold and wastage above wastage.approvalThreshold stay pending until a different user approves.
+  - id: SOD-5
+    text: An AI recommendation can only be executed by a user who also holds the permission named in proposedAction.requiresPermission. The result is always a DRAFT document that goes through normal approval.
+  - id: SCOPE-1
+    text: Without sales.view_all, sales lists, cash-session totals and reports are filtered to the caller's own records.
+  - id: SCOPE-2
+    text: Without finance.view_costs, unit costs, COGS and margins are removed from API responses (field-level), not just hidden in the UI.
+  - id: SCOPE-3
+    text: Without dashboard.financials, profit KPIs in /dashboard/overview are null and /dashboard/profit-trend is forbidden.
+  - id: SCOPE-4
+    text: Every grant is per branch (user_roles.branch_id). OWNER rows have branch_id NULL = all branches.
+
+# Default notification routing (seeds notification_rules.recipient_role_ids)
+notifications:
+  LOW_STOCK:            [O, M, I, P]
+  STOCKOUT_RISK:        [O, M, P]
+  NEAR_EXPIRY:          [M, I, B]
+  CRITICAL_EXPIRY:      [O, M, I, B]
+  EXPIRED_STOCK:        [O, M, I]
+  PO_PENDING_APPROVAL:  [O, M]
+  PO_OVERDUE:           [M, P]
+  PRODUCTION_SHORTAGE:  [M, B, P]
+  WASTAGE_SPIKE:        [O, M]
+  COST_VARIANCE:        [O, M, A]
+  SALES_DROP:           [O, M]
+  UNUSUAL_EXPENSE:      [O, A]
+  MARGIN_DECREASE:      [O, A]
+  SUPPLIER_PAYMENT_DUE: [O, A]
+  CUSTOM_ORDER_DUE:     [M, C, B]
+  CASH_VARIANCE:        [O, M, A]
+  AI_RECOMMENDATION:    [O, M]

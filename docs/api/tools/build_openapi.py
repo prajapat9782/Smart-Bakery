@@ -388,8 +388,9 @@ schema("WastageInput", obj({"itemId": UUID, "batchId": UUID, "quantity": QTY, "u
 schema("WastageRecord", obj({"id": UUID, "item": ref("IdRef"), "batchId": UUID, "batchNumber": S(), "quantity": QTY,
                              "unitSymbol": S(), "unitCost": COST, "totalCost": MONEY, "reason": enum(*WASTE_REASONS),
                              "stage": enum("STORAGE", "PRODUCTION", "DISPLAY", "RETURN"), "notes": nullable(S()),
-                             "wastageDate": DATE, "recordedBy": ref("UserRef"), "approvedBy": nullable(ref("UserRef"))},
-                            ["id", "item", "batchId", "quantity", "unitCost", "totalCost", "reason", "stage", "wastageDate", "recordedBy"]))
+                             "wastageDate": DATE, "status": enum("PENDING_APPROVAL", "POSTED", "REJECTED"),
+                             "recordedBy": ref("UserRef"), "approvedBy": nullable(ref("UserRef"))},
+                            ["id", "item", "batchId", "quantity", "unitCost", "totalCost", "reason", "stage", "wastageDate", "status", "recordedBy"]))
 schema("WastageReport", obj({"period": ref("DateRange"), "totalCost": MONEY, "wastagePercentOfProduction": nullable(PCT),
                              "byReason": arr(obj({"reason": S(), "cost": MONEY, "quantityEvents": I()})),
                              "byItem": arr(obj({"item": ref("IdRef"), "quantity": QTY, "cost": MONEY})),
@@ -1162,17 +1163,32 @@ op("get", "/health", "System", "Health check", None, res=ref("Health"), branch=F
    desc="Liveness/readiness for Docker & Nginx. Detailed checks only from internal network.")
 
 # ---------------- Auth
-tag("Auth", "Login, sessions and current user (PRD §9.2). Cookies: `sb_at` (access JWT, 15 min, HttpOnly, Secure, SameSite=Strict, Path=/api) and `sb_rt` (refresh token, 7 days, Path=/api/v1/auth). State-changing requests must send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf` cookie.")
-op("post", "/auth/login", "Auth", "Login", None, req=ref("LoginRequest"), res=ref("CurrentUser"), branch=False, auth=False,
-   errors=("422",), status=200,
-   desc="Sets `sb_at`, `sb_rt` and `sb_csrf` cookies. 5 failed attempts lock the account for 15 min (ACCOUNT_LOCKED). Rate-limited per IP and login.",
-   res_desc="Logged in; cookies set (Set-Cookie)")
-op("post", "/auth/pin-login", "Auth", "Quick POS user switch with PIN", None, req=ref("PinLoginRequest"), res=ref("CurrentUser"),
-   branch=True, auth=True, status=200, desc="Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter.")
+schema("AuthTokens", obj({"accessToken": S(), "refreshToken": S(), "accessExpiresAt": DT, "refreshExpiresAt": DT},
+                         ["accessToken", "refreshToken", "accessExpiresAt", "refreshExpiresAt"],
+                         desc="Returned only to native clients (X-Client-Type: mobile). Browsers receive cookies instead."))
+schema("LoginResult", obj({"user": ref("CurrentUser"), "tokens": nullable(ref("AuthTokens"))}, ["user", "tokens"]))
+schema("RefreshRequest", obj({"refreshToken": S(description="Mobile clients only; browsers send the sb_rt cookie")}))
+P_CLIENT = param("ClientType", {"name": "X-Client-Type", "in": "header", "schema": enum("web", "mobile"),
+                               "description": "`mobile` = token mode: tokens are returned in the body and must be sent as `Authorization: Bearer`. Default `web` = cookie mode."})
+tag("Auth", "Login, sessions and current user (PRD §9.2).\n\n"
+            "**Web (cookie mode):** `sb_at` access JWT (15 min, HttpOnly, Secure, SameSite=Strict, Path=/api) and `sb_rt` refresh token "
+            "(7 days, Path=/api/v1/auth). State-changing requests send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf` cookie.\n\n"
+            "**Mobile (token mode, Flutter app):** send `X-Client-Type: mobile` on login/refresh. Tokens come back in `tokens`; send "
+            "`Authorization: Bearer <accessToken>` on every call (no CSRF header needed). Store the refresh token only in "
+            "Keychain/Keystore (flutter_secure_storage). Refresh rotation and reuse detection are identical in both modes.")
+op("post", "/auth/login", "Auth", "Login", None, req=ref("LoginRequest"), res=ref("LoginResult"), branch=False, auth=False,
+   errors=("422",), status=200, params=[P_CLIENT],
+   desc="Web: sets `sb_at`, `sb_rt` and `sb_csrf` cookies and returns `tokens: null`. Mobile: returns tokens in the body and sets no cookies. "
+        "5 failed attempts lock the account for 15 min (ACCOUNT_LOCKED). Rate-limited per IP and login.",
+   res_desc="Logged in")
+op("post", "/auth/pin-login", "Auth", "Quick POS user switch with PIN", None, req=ref("PinLoginRequest"), res=ref("LoginResult"),
+   branch=True, auth=True, status=200, params=[P_CLIENT],
+   desc="Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter.")
 op("post", "/auth/logout", "Auth", "Logout", None, branch=False, res_desc="Session revoked, cookies cleared",
-   desc="Revokes the refresh-token family and clears cookies.")
-op("post", "/auth/refresh", "Auth", "Refresh session", None, res=obj({"expiresAt": DT}, ["expiresAt"]), branch=False, auth=False, status=200,
-   desc="Rotates the refresh token (reuse of an old token revokes the whole family). Reads `sb_rt` cookie.")
+   desc="Revokes the refresh-token family and clears cookies (web) / invalidates the bearer session (mobile).")
+op("post", "/auth/refresh", "Auth", "Refresh session", None, req=ref("RefreshRequest"), res=ref("LoginResult"), branch=False, auth=False,
+   status=200, params=[P_CLIENT],
+   desc="Rotates the refresh token (reuse of an old token revokes the whole family). Web reads the `sb_rt` cookie; mobile sends `refreshToken` in the body.")
 op("get", "/auth/me", "Auth", "Current user", None, res=ref("CurrentUser"), branch=False,
    desc="Returns roles and effective permissions; the SPA uses `permissions` to build menus (backend still enforces).")
 op("post", "/auth/change-password", "Auth", "Change own password", None, req=ref("ChangePasswordRequest"), branch=False, errors=("422",),
@@ -1420,7 +1436,12 @@ op("get", "/wastage", "Expiry & Wastage", "List wastage records", "wastage.view"
    params=RANGE + [P_ITEM, {"name": "reason", "in": "query", "schema": enum(*WASTE_REASONS)},
                    {"name": "stage", "in": "query", "schema": enum("STORAGE", "PRODUCTION", "DISPLAY", "RETURN")}], sortable=["wastageDate", "totalCost"])
 op("post", "/wastage", "Expiry & Wastage", "Record wastage", "wastage.record", req=ref("WastageInput"), res=ref("WastageRecord"), idem=True,
-   errors=("422",), status=201, desc="Above `wastage.approvalThreshold` value requires `wastage.approve` or creates a pending item for the manager.")
+   errors=("422",), status=201, desc="Above `wastage.approvalThreshold` the record is created as PENDING_APPROVAL (no stock posted) unless the recorder holds `wastage.approve`; see POST /wastage/{id}/approve.")
+op("post", "/wastage/{id}/approve", "Expiry & Wastage", "Approve pending wastage", "wastage.approve", req=ref("ApprovalRequest"),
+   res=ref("WastageRecord"), idem=True, errors=("422",), status=200,
+   desc="Posts the WASTAGE ledger row for a record held as PENDING_APPROVAL because its value exceeded `wastage.approvalThreshold`. Approver must differ from the recorder (SOD-1).")
+op("post", "/wastage/{id}/reject", "Expiry & Wastage", "Reject pending wastage", "wastage.approve", req=ref("RejectRequest"),
+   res=ref("WastageRecord"), status=200, desc="No stock movement is posted; the recorder is notified.")
 op("get", "/wastage/report", "Expiry & Wastage", "Wastage report", "wastage.view", res=ref("WastageReport"), params=RANGE + [P_CATEGORY])
 
 # ---------------- Purchase
@@ -1668,7 +1689,7 @@ REST API for **Smart Bakery AI**, an AI-first bakery operations and business-int
 ## Conventions
 * **Base URL** `/api/v1`. JSON only (except uploads, PDF invoices and SSE chat).
 * **Envelope**: every response is `{ success, message?, data, meta? }` or `{ success:false, message, errorCode, details[], requestId }`.
-* **Auth**: HttpOnly cookie session (`sb_at` access JWT 15 min + `sb_rt` rotating refresh token). State-changing requests need the `X-CSRF-Token` header (double-submit of the `sb_csrf` cookie).
+* **Auth**: web uses an HttpOnly cookie session (`sb_at` access JWT 15 min + `sb_rt` rotating refresh token) with the `X-CSRF-Token` header on state-changing requests. The Flutter app uses token mode (`X-Client-Type: mobile` → `Authorization: Bearer`).
 * **Branch scope**: send `X-Branch-Id` on every branch-scoped call. RBAC is enforced in backend guards per branch (PRD §3). Each operation lists its permission in `x-permission`.
 * **Money & quantities** are decimal **strings** (`"1250.00"`, `"2.5000"`). Clients never compute authoritative totals; use `POST /sales/quote`.
 * **Idempotency**: POST operations that touch money or stock require an `Idempotency-Key` header (PRD §5.2 rule 6).
@@ -1695,13 +1716,14 @@ doc["openapi"] = "3.1.0"
 doc["info"] = {"title": "Smart Bakery AI API", "version": "0.1.0", "description": INFO_DESC,
                "license": {"name": "Proprietary", "identifier": "LicenseRef-Proprietary"}}
 doc["servers"] = [{"url": "/api/v1", "description": "Same origin (SPA and API behind one Nginx host); local dev: http://localhost:3000/api/v1"}]
-doc["security"] = [{"cookieAuth": [], "csrfToken": []}]
+doc["security"] = [{"cookieAuth": [], "csrfToken": []}, {"bearerAuth": []}]
 doc["tags"] = [{"name": k, "description": v} for k, v in TAGS.items()]
 doc["paths"] = PATHS
 doc["components"] = {
     "securitySchemes": {
         "cookieAuth": {"type": "apiKey", "in": "cookie", "name": "sb_at", "description": "Access JWT in HttpOnly cookie"},
         "csrfToken": {"type": "apiKey", "in": "header", "name": "X-CSRF-Token", "description": "Must equal the sb_csrf cookie on non-GET requests"},
+        "bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT", "description": "Mobile (Flutter) token mode; see the Auth tag"},
     },
     "parameters": PARAMS,
     "responses": RESPONSES,

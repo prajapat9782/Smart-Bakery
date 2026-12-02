@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Bakery AI — Mobile (Flutter) wireframes</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 390px); gap: 28px; }
+  .pbody .card { padding: 12px; }
+  .kpi2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+</head>
+<body>
+
+<!-- M01 -->
+<section class="frame phone" id="m01-login">
+  <div class="label">M01 · Login &amp; branch</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="pbody" style="background:#fff;justify-content:center;padding:28px;gap:16px">
+    <div class="brand" style="color:var(--ink);font-size:20px;padding:0"><span class="logo" style="width:36px;height:36px"></span>Smart Bakery AI</div>
+    <div class="field"><label>Email or phone</label><div class="input">owner@bakery.in</div></div>
+    <div class="field"><label>Password</label><div class="input">••••••••••</div></div>
+    <div class="btn p lg block">Sign in</div>
+    <div class="row" style="justify-content:center"><span class="muted">or</span></div>
+    <div class="btn block">🔒 Unlock with fingerprint</div>
+    <div class="muted small" style="text-align:center">Biometric unlock re-uses the refresh token stored in secure storage (Keychain / Keystore).</div>
+  </div>
+  <div class="scrim" style="top:470px;background:transparent"></div>
+  <div class="sheet" style="height:300px"><h2>Choose branch</h2><div class="list">
+    <div class="it"><span class="avatar"></span><div class="grow"><b>Main branch</b><div class="muted small">Owner</div></div><span>✓</span></div>
+    <div class="it" style="opacity:.5"><span class="avatar"></span><div class="grow"><b>Malviya Nagar</b><div class="muted small">Coming soon (phase 7)</div></div></div></div>
+    <div class="btn p block">Continue</div></div>
+</section>
+
+<!-- M02 -->
+<section class="frame phone" id="m02-home">
+  <div class="label">M02 · Home (owner)</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><div class="grow"><h2>Good morning, Rakesh</h2><div class="muted small">Main branch · Today ▾</div></div><span>🔔<span class="badge crit">3</span></span></div>
+  <div class="pbody">
+    <div class="kpi2">
+      <div class="card kpi"><h3>Net sales</h3><div class="v">₹48,250</div><div class="d up">▲ 12.4%</div></div>
+      <div class="card kpi"><h3>Gross profit</h3><div class="v">₹21,930</div><div class="d up">45.4%</div></div>
+      <div class="card kpi"><h3>Orders · AOV</h3><div class="v">212 · ₹228</div></div>
+      <div class="card kpi"><h3>Wastage</h3><div class="v down">₹1,840</div></div>
+    </div>
+    <div class="card ai"><div class="row"><b>✦ AI summary</b><span class="spacer"></span><span class="muted small">yesterday</span></div>
+      <div>Sales +9%. Chocolate pastry wastage doubled. Butter runs out in ~4 days.</div><span style="color:var(--indigo)">Read more ›</span></div>
+    <h3>Needs you</h3>
+    <div class="list">
+      <div class="it prio-crit"><div class="grow"><b>2 batches expire today</b><div class="muted small">Fresh cream · B-1129, B-1131</div></div>›</div>
+      <div class="it prio-high"><div class="grow"><b>2 purchase orders to approve</b><div class="muted small">₹8,316 · ₹3,900</div></div>›</div>
+      <div class="it"><div class="grow"><b>1 refund pending</b><div class="muted small">INV-00198 · ₹240</div></div>›</div>
+    </div>
+    <div class="card"><b>Sales today (hourly)</b><div class="ph" style="height:48px">bar chart</div></div>
+  </div>
+  <div class="bottom"><div class="tabi on">Home</div><div class="tabi">Approvals</div><div class="tabi">Stock</div><div class="tabi">AI</div><div class="tabi">More</div></div>
+</section>
+
+<!-- M03 -->
+<section class="frame phone" id="m03-approvals">
+  <div class="label">M03 · Approvals inbox</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">Approvals</h2><span class="badge">6</span></div>
+  <div class="pbody">
+    <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip on">All</span><span class="chip">Purchase</span><span class="chip">Production</span><span class="chip">Refunds</span><span class="chip">Stock</span><span class="chip">AI</span></div>
+    <div class="list">
+      <div class="it"><span class="avatar"></span><div class="grow"><b>PO-0043 · Shree Dairy</b><div class="muted small">₹8,316 · by Imran (Purchase) · 25 min</div></div><span class="badge ind">PO</span></div>
+      <div class="it"><span class="avatar"></span><div class="grow"><b>PRD-0121 · Black Forest ×4</b><div class="muted small">Cream short 1.4 L · by Ravi</div></div><span class="badge warn">Prod</span></div>
+      <div class="it"><span class="avatar"></span><div class="grow"><b>Refund INV-00198</b><div class="muted small">₹240 · stale pastry · by Asha</div></div><span class="badge">Refund</span></div>
+      <div class="it"><span class="avatar"></span><div class="grow"><b>Adjustment ADJ-0031</b><div class="muted small">Eggs −12 pcs · damage · ₹74</div></div><span class="badge">Stock</span></div>
+      <div class="it"><span class="avatar"></span><div class="grow"><b>Wastage ₹1,150</b><div class="muted small">Unsold cakes · above threshold</div></div><span class="badge">Waste</span></div>
+      <div class="it prio-high"><span class="avatar" style="background:#e0e7ff"></span><div class="grow"><b>✦ Butter purchase 6 kg</b><div class="muted small">AI recommendation · High</div></div><span class="badge ind">AI</span></div>
+    </div>
+    <div class="muted small">Only items the user can approve (purchase.approve, production.approve, sales.refund_approve, inventory.adjust_approve, wastage.approve, ai.review). Items they created themselves are listed but not approvable (SOD-1).</div>
+  </div>
+  <div class="bottom"><div class="tabi">Home</div><div class="tabi on">Approvals</div><div class="tabi">Stock</div><div class="tabi">AI</div><div class="tabi">More</div></div>
+</section>
+
+<!-- M04 -->
+<section class="frame phone" id="m04-po-approve">
+  <div class="label">M04 · Approve purchase order</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><span>‹</span><h2 class="grow">PO-0043</h2><span class="badge warn">Pending</span></div>
+  <div class="pbody">
+    <div class="card"><div class="row"><b>Shree Dairy Distributors</b><span class="spacer"></span><span class="muted small">on-time 92%</span></div><div class="muted small">Expected 04-Dec · created by Imran</div></div>
+    <div class="card" style="padding:0"><table><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr>
+      <tr><td>Butter 500 g<div class="small" style="color:var(--warn)">▲ 3.8% vs last</div></td><td class="r">20</td><td class="r">₹5,400</td></tr>
+      <tr><td>Fresh cream 1 L</td><td class="r">10</td><td class="r">₹2,100</td></tr>
+      <tr><td>Paneer</td><td class="r">2 kg</td><td class="r">₹720</td></tr>
+      <tr><td><b>Total incl. GST</b></td><td></td><td class="r"><b>₹8,316</b></td></tr></table></div>
+    <div class="card ai"><b>✦ Context</b><div class="muted">Butter: 8 kg left, ~4 days cover. Cream: 3 L left, 1 day cover. This order matches the forecast.</div></div>
+  </div>
+  <div class="scrim" style="top:560px;background:transparent"></div>
+  <div class="sheet" style="gap:8px"><div class="row"><span class="btn d grow" style="justify-content:center">Reject</span><span class="btn p grow" style="justify-content:center">Approve</span></div>
+    <div class="muted small" style="text-align:center">Reject asks for a reason. Approve uses POST /purchase/orders/{id}/approve.</div></div>
+</section>
+
+<!-- M05 -->
+<section class="frame phone" id="m05-stock">
+  <div class="label">M05 · Stock &amp; expiry</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">Stock</h2><span>⌕</span><span>⎘ scan</span></div>
+  <div class="pbody">
+    <div class="tabs"><span class="tab on">Items</span><span class="tab">Expiring</span><span class="tab">Batches</span></div>
+    <div class="row" style="gap:6px"><span class="chip on">Low (4)</span><span class="chip">Raw</span><span class="chip">Finished</span><span class="chip">Packaging</span></div>
+    <div class="list">
+      <div class="it"><div class="grow"><b>Fresh cream</b><div class="muted small">3 L available · 0.5 L reserved</div></div><span class="badge crit">1 day</span></div>
+      <div class="it"><div class="grow"><b>Butter (Amul)</b><div class="muted small">8 kg · reorder at 10 kg</div></div><span class="badge warn">4 days</span></div>
+      <div class="it"><div class="grow"><b>Cake boxes 1 kg</b><div class="muted small">40 pcs</div></div><span class="badge warn">5 days</span></div>
+      <div class="it"><div class="grow"><b>Maida</b><div class="muted small">48 kg</div></div><span class="badge ok">18 days</span></div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet"><div class="row"><h2 class="grow">Fresh cream · B-1129</h2><span class="badge crit">Expires 18:00</span></div>
+    <div class="muted">2.000 L remaining · ₹0.21/ml · GRN-0087</div>
+    <div class="list"><div class="it">Use in production first (FEFO) ›</div><div class="it">Quarantine… ›</div><div class="it">Record wastage… ›</div><div class="it">View ledger ›</div></div></div>
+</section>
+
+<!-- M06 -->
+<section class="frame phone" id="m06-receive">
+  <div class="label">M06 · Receive goods (scan)</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><span>‹</span><h2 class="grow">Receive PO-0042</h2><span class="muted small">2 / 3</span></div>
+  <div class="pbody">
+    <div class="ph" style="height:170px;background:#222;color:#bbb;border:0">camera · barcode / batch label scanner</div>
+    <div class="card"><div class="row"><b>Fresh cream 1 L</b><span class="spacer"></span><span class="muted small">ordered 10</span></div>
+      <div class="kpi2"><div class="field"><label>Received</label><div class="input">6</div></div><div class="field"><label>Rejected</label><div class="input">0</div></div>
+        <div class="field"><label>Batch no.</label><div class="input">FC1201</div></div><div class="field"><label>Expiry *</label><div class="input">08-Dec-2026</div></div></div>
+      <div class="row"><span class="btn">📷 Invoice photo</span><span class="spacer"></span><span class="btn p">Next item ›</span></div></div>
+    <div class="list"><div class="it"><span class="badge ok">✓</span><div class="grow">Butter 500 g · 18 accepted, 2 rejected</div></div>
+      <div class="it"><span class="badge">…</span><div class="grow muted">Paneer · pending</div></div></div>
+  </div>
+  <div style="padding:12px;border-top:1px solid var(--line)"><div class="btn p lg block">Review &amp; post GRN</div></div>
+</section>
+
+<!-- M07 -->
+<section class="frame phone" id="m07-production">
+  <div class="label">M07 · Production run (baker)</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">Today's production</h2><span class="chip">Wed 03 ▾</span></div>
+  <div class="pbody">
+    <div class="list">
+      <div class="it"><div class="grow"><b>Milk bread × 40</b><div class="muted small">PRD-0118 · done 05:50</div></div><span class="badge ok">Done</span></div>
+      <div class="it" style="outline:2px solid var(--indigo)"><div class="grow"><b>Chocolate pastry × 24</b><div class="muted small">PRD-0119 · started 06:40 · 1h 05m</div></div><span class="badge ind">Running</span></div>
+      <div class="it"><div class="grow"><b>Veg patties × 96</b><div class="muted small">PRD-0120 · approved</div></div><span class="btn p">Start</span></div>
+    </div>
+    <div class="card"><b>Complete PRD-0119</b>
+      <div class="kpi2"><div class="field"><label>Good output</label><div class="input">22</div></div><div class="field"><label>Rejected</label><div class="input">2</div></div></div>
+      <table><tr><th>Ingredient</th><th class="r">Plan</th><th class="r">Actual</th></tr>
+        <tr><td>Choc. sponge</td><td class="r">1.80 kg</td><td class="r"><span class="input">1.85</span></td></tr>
+        <tr><td>Cream</td><td class="r">0.90 L</td><td class="r"><span class="input">0.90</span></td></tr>
+        <tr><td>Cocoa</td><td class="r">0.12 kg</td><td class="r"><span class="input">0.11</span></td></tr></table>
+      <div class="muted small">Batches picked FEFO automatically. Expired or quarantined stock is never offered.</div>
+      <div class="btn p block">Complete batch</div></div>
+  </div>
+  <div class="bottom"><div class="tabi on">Production</div><div class="tabi">Recipes</div><div class="tabi">Stock</div><div class="tabi">Wastage</div><div class="tabi">More</div></div>
+</section>
+
+<!-- M08 -->
+<section class="frame phone" id="m08-ai-chat">
+  <div class="label">M08 · AI assistant</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">✦ Ask AI</h2><span class="chip">30 days ▾</span></div>
+  <div class="pbody">
+    <div class="row" style="justify-content:flex-end"><div class="card" style="background:#e0e7ff;border:0;max-width:280px">What should I purchase today?</div></div>
+    <div class="card ai" style="max-width:330px"><div class="muted small">checked inventory ✓ · forecast ✓ · supplier prices ✓</div>
+      <div>3 items need ordering before Saturday:</div>
+      <div class="list"><div class="row"><b>Butter</b><span class="spacer"></span>6 kg · ~₹3,240</div><div class="row"><b>Fresh cream</b><span class="spacer"></span>8 L · ~₹1,680</div><div class="row"><b>Cake boxes 1 kg</b><span class="spacer"></span>100 · ~₹1,500</div></div>
+      <div class="row"><span class="badge">Data: High</span><span class="badge">Source: today</span></div>
+      <div class="btn">Create purchase draft</div></div>
+    <div class="spacer"></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip">Expiring this week</span><span class="chip">Best sellers today</span><span class="chip">Why margin dropped?</span></div>
+  </div>
+  <div style="padding:10px;border-top:1px solid var(--line)" class="row"><div class="input grow">Ask anything… 🎤</div><span class="btn p">➤</span></div>
+  <div class="bottom"><div class="tabi">Home</div><div class="tabi">Approvals</div><div class="tabi">Stock</div><div class="tabi on">AI</div><div class="tabi">More</div></div>
+</section>
+
+<!-- M09 -->
+<section class="frame phone" id="m09-sell">
+  <div class="label">M09 · Quick sale (cashier / tablet)</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">Sell</h2><span class="badge ok">Counter 2 open</span><span>⎘</span></div>
+  <div class="pbody">
+    <div class="input">🔍 Search or scan</div>
+    <div class="row" style="gap:6px"><span class="chip on">Popular</span><span class="chip">Cakes</span><span class="chip">Pastries</span><span class="chip">Drinks</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="card" style="gap:4px"><b>Veg patties</b><span class="muted small">₹40</span></div><div class="card" style="gap:4px"><b>Choc pastry</b><span class="muted small">₹80 · 9</span></div><div class="card" style="gap:4px"><b>Cold coffee</b><span class="muted small">₹70</span></div>
+      <div class="card" style="gap:4px"><b>Milk bread</b><span class="muted small">₹45</span></div><div class="card" style="gap:4px"><b>Masala chai</b><span class="muted small">₹25</span></div><div class="card" style="gap:4px;opacity:.45"><b>Paneer patties</b><span class="small down">Out</span></div>
+    </div>
+  </div>
+  <div class="sheet" style="position:relative;border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.08)">
+    <div class="row"><b>3 items</b><span class="muted">Veg patties ×2, Cold coffee</span><span class="spacer"></span>⌃</div>
+    <div class="row"><span class="btn">Hold</span><span class="btn">👤 Customer</span><span class="btn p lg grow" style="justify-content:center">Charge ₹150</span></div>
+  </div>
+  <div class="bottom"><div class="tabi on">Sell</div><div class="tabi">Orders</div><div class="tabi">Customers</div><div class="tabi">Session</div><div class="tabi">More</div></div>
+</section>
+
+<!-- M10 -->
+<section class="frame phone" id="m10-reco">
+  <div class="label">M10 · AI recommendation detail</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><span>‹</span><h2 class="grow">Recommendation</h2><span class="badge warn">High</span></div>
+  <div class="pbody">
+    <h1 style="font-size:18px">Butter stock may run out soon</h1>
+    <div class="card"><h3>Evidence</h3>
+      <div class="row"><span>Usable stock</span><span class="spacer"></span><b>8 kg</b></div><div class="row"><span>Forecast usage</span><span class="spacer"></span><b>2 kg/day</b></div>
+      <div class="row"><span>Lead time</span><span class="spacer"></span><b>2 days</b></div><div class="row"><span>Stock-out</span><span class="spacer"></span><b>06-Dec</b></div></div>
+    <div class="card"><h3>Recommendation</h3><div>Review purchase of <b>6 kg</b>, subject to MOQ, budget and confirmed incoming stock.</div>
+      <div class="row"><span class="badge ind">Confidence Medium</span><span class="badge">Model ETS v1.2</span></div></div>
+    <div class="card"><h3>Action</h3><div class="muted">Creates a purchase requisition draft. Manager approval is still required.</div></div>
+  </div>
+  <div style="padding:12px;border-top:1px solid var(--line)" class="row"><span class="btn d">Reject</span><span class="btn">Ask why</span><span class="btn p grow" style="justify-content:center">Accept &amp; draft</span></div>
+</section>
+
+<!-- M11 -->
+<section class="frame phone" id="m11-more">
+  <div class="label">M11 · More (all modules, permission-gated)</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><h2 class="grow">More</h2></div>
+  <div class="pbody">
+    <div class="it card" style="flex-direction:row;align-items:center"><span class="avatar"></span><div class="grow"><b>Rakesh</b><div class="muted small">Owner · Main branch ▾</div></div></div>
+    <h3>Operations</h3>
+    <div class="card" style="padding:0;gap:0"><table><tr><td>🧾 Sales &amp; invoices</td><td class="r">›</td></tr><tr><td>🎂 Custom orders <span class="badge">3 due</span></td><td class="r">›</td></tr><tr><td>📦 Purchase &amp; suppliers</td><td class="r">›</td></tr><tr><td>🍞 Production &amp; recipes</td><td class="r">›</td></tr><tr><td>👥 Customers</td><td class="r">›</td></tr></table></div>
+    <h3>Business</h3>
+    <div class="card" style="padding:0;gap:0"><table><tr><td>💰 Finance &amp; expenses</td><td class="r">›</td></tr><tr><td>📊 Reports</td><td class="r">›</td></tr><tr><td>✦ AI forecasts &amp; analysis</td><td class="r">›</td></tr></table></div>
+    <h3>Admin</h3>
+    <div class="card" style="padding:0;gap:0"><table><tr><td>⚙ Settings, users &amp; roles</td><td class="r">›</td></tr><tr><td>🖨 Printer &amp; device</td><td class="r">›</td></tr><tr><td class="down">Sign out</td><td></td></tr></table></div>
+  </div>
+  <div class="bottom"><div class="tabi">Home</div><div class="tabi">Approvals</div><div class="tabi">Stock</div><div class="tabi">AI</div><div class="tabi on">More</div></div>
+</section>
+
+<!-- M12 -->
+<section class="frame phone" id="m12-notifications">
+  <div class="label">M12 · Notifications</div>
+  <div class="status"><span>9:41</span><span>▮▮▮ 5G ▭</span></div>
+  <div class="appbar"><span>‹</span><h2 class="grow">Notifications</h2><span style="color:var(--indigo)">Mark all read</span></div>
+  <div class="pbody">
+    <div class="row" style="gap:6px"><span class="chip on">Unread (3)</span><span class="chip">Critical</span><span class="chip">All</span></div>
+    <div class="list">
+      <div class="it prio-crit"><div class="grow"><b>Expired stock blocked</b><div class="muted small">Fresh cream B-1102 · dispose · 06:00</div></div></div>
+      <div class="it prio-high"><div class="grow"><b>Butter: stock-out risk 06-Dec</b><div class="muted small">AI recommendation created · 06:00</div></div></div>
+      <div class="it prio-high"><div class="grow"><b>Cash variance −₹120</b><div class="muted small">Counter 1 · closed by Asha · yesterday</div></div></div>
+      <div class="it" style="opacity:.6"><div class="grow"><b>PO-0040 delivered late</b><div class="muted small">Shree Dairy · 1 day late</div></div></div>
+      <div class="it" style="opacity:.6"><div class="grow"><b>Supplier payment due</b><div class="muted small">₹12,400 · Agarwal Traders · 05-Dec</div></div></div>
+    </div>
+    <div class="muted small">Delivered live via Socket.IO while the app is open and via push (FCM/APNs) when it is closed (later phase). Tapping one opens the linked screen.</div>
+  </div>
+</section>
+
+</body>
+</html>

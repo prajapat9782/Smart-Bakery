@@ -612,9 +612,10 @@ erDiagram
         string reference_type "nullable"
         uuid reference_id "nullable"
         date wastage_date
+        enum status
         uuid recorded_by FK
         uuid approved_by FK "nullable"
-        uuid inventory_transaction_id FK
+        uuid inventory_transaction_id FK "nullable"
         uuid attachment_id FK "nullable"
         datetime created_at
     }
@@ -664,7 +665,7 @@ erDiagram
     inventory_transactions |o--o{ inventory_transactions : "reversal_of_id"
     inventory_transactions |o--o{ stock_adjustment_items : "inventory_transaction_id"
     inventory_transactions |o--o{ stock_count_items : "inventory_transaction_id"
-    inventory_transactions ||--o{ wastage_records : "inventory_transaction_id"
+    inventory_transactions |o--o{ wastage_records : "inventory_transaction_id"
     items ||--o{ inventory_batches : "item_id"
     items ||--o{ inventory_transactions : "item_id"
     items ||--o{ stock_adjustment_items : "item_id"

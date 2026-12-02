@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| [`openapi.yaml`](./openapi.yaml) | **Source contract.** OpenAPI 3.1, **246 operations / 199 paths / 201 schemas**. Lints clean with Redocly's recommended ruleset. Generated, so don't edit by hand. |
+| [`openapi.yaml`](./openapi.yaml) | **Source contract.** OpenAPI 3.1, **248 operations / 201 paths / 204 schemas**. Lints clean with Redocly's recommended ruleset. Generated, so don't edit by hand. |
 | [`api-reference.html`](./api-reference.html) | Browsable reference (Redoc), single self-contained file. Open it in a browser. |
 | [`ENDPOINTS.md`](./ENDPOINTS.md) | One-page catalog: every endpoint with its permission and delivery phase, plus the 88 permission codes. |
 | [`tools/build_openapi.py`](./tools/build_openapi.py) | Builder that produces `openapi.yaml`. Edit this file, then regenerate. |
@@ -85,6 +85,7 @@ sequenceDiagram
     SPA->>API: retry original call
 ```
 
+- **Mobile (Flutter) uses token mode** instead of cookies: it sends `X-Client-Type: mobile` on `/auth/login` and `/auth/refresh`, receives `tokens` in the body, and sends `Authorization: Bearer <accessToken>`. The refresh token is kept only in Keychain/Keystore. Rotation and reuse detection are the same as on the web. See `apps/mobile/lib/core/network/api_client.dart`.
 - Cookies are `HttpOnly; Secure; SameSite=Strict`. CSRF uses the double-submit pattern: the `X-CSRF-Token` header must equal the `sb_csrf` cookie on non-GET requests.
 - Reusing an already-rotated refresh token revokes the whole family (theft detection).
 - Logout, password change and user deactivation revoke sessions. Access JWTs carry a `sessionVersion` checked against Redis, so revocation takes effect immediately.

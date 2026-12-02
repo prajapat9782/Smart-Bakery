@@ -9,7 +9,7 @@ info:
     ## Conventions
     * **Base URL** `/api/v1`. JSON only (except uploads, PDF invoices and SSE chat).
     * **Envelope**: every response is `{ success, message?, data, meta? }` or `{ success:false, message, errorCode, details[], requestId }`.
-    * **Auth**: HttpOnly cookie session (`sb_at` access JWT 15 min + `sb_rt` rotating refresh token). State-changing requests need the `X-CSRF-Token` header (double-submit of the `sb_csrf` cookie).
+    * **Auth**: web uses an HttpOnly cookie session (`sb_at` access JWT 15 min + `sb_rt` rotating refresh token) with the `X-CSRF-Token` header on state-changing requests. The Flutter app uses token mode (`X-Client-Type: mobile` → `Authorization: Bearer`).
     * **Branch scope**: send `X-Branch-Id` on every branch-scoped call. RBAC is enforced in backend guards per branch (PRD §3). Each operation lists its permission in `x-permission`.
     * **Money & quantities** are decimal **strings** (`"1250.00"`, `"2.5000"`). Clients never compute authoritative totals; use `POST /sales/quote`.
     * **Idempotency**: POST operations that touch money or stock require an `Idempotency-Key` header (PRD §5.2 rule 6).
@@ -30,13 +30,17 @@ servers:
 security:
 - cookieAuth: []
   csrfToken: []
+- bearerAuth: []
 tags:
 - name: System
   description: Health and metadata
 - name: Auth
-  description: 'Login, sessions and current user (PRD §9.2). Cookies: `sb_at` (access JWT, 15 min, HttpOnly, Secure, SameSite=Strict, Path=/api)
-    and `sb_rt` (refresh token, 7 days, Path=/api/v1/auth). State-changing requests must send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf`
-    cookie.'
+  description: |-
+    Login, sessions and current user (PRD §9.2).
+
+    **Web (cookie mode):** `sb_at` access JWT (15 min, HttpOnly, Secure, SameSite=Strict, Path=/api) and `sb_rt` refresh token (7 days, Path=/api/v1/auth). State-changing requests send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf` cookie.
+
+    **Mobile (token mode, Flutter app):** send `X-Client-Type: mobile` on login/refresh. Tokens come back in `tokens`; send `Authorization: Bearer <accessToken>` on every call (no CSRF header needed). Store the refresh token only in Keychain/Keystore (flutter_secure_storage). Refresh rotation and reuse detection are identical in both modes.
 - name: Users & Roles
   description: User administration and RBAC (PRD §3, §9.2)
 - name: Settings
@@ -114,8 +118,10 @@ paths:
       - Auth
       summary: Login
       operationId: postAuthLogin
-      description: Sets `sb_at`, `sb_rt` and `sb_csrf` cookies. 5 failed attempts lock the account for 15 min (ACCOUNT_LOCKED). Rate-limited per
-        IP and login.
+      description: 'Web: sets `sb_at`, `sb_rt` and `sb_csrf` cookies and returns `tokens: null`. Mobile: returns tokens in the body and sets no
+        cookies. 5 failed attempts lock the account for 15 min (ACCOUNT_LOCKED). Rate-limited per IP and login.'
+      parameters:
+      - $ref: '#/components/parameters/ClientType'
       requestBody:
         required: true
         content:
@@ -124,7 +130,7 @@ paths:
               $ref: '#/components/schemas/LoginRequest'
       responses:
         '200':
-          description: Logged in; cookies set (Set-Cookie)
+          description: Logged in
           content:
             application/json:
               schema:
@@ -133,7 +139,7 @@ paths:
                 - type: object
                   properties:
                     data:
-                      $ref: '#/components/schemas/CurrentUser'
+                      $ref: '#/components/schemas/LoginResult'
                   required:
                   - data
         '400':
@@ -153,6 +159,7 @@ paths:
       description: Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter.
       parameters:
       - $ref: '#/components/parameters/BranchHeader'
+      - $ref: '#/components/parameters/ClientType'
       requestBody:
         required: true
         content:
@@ -170,7 +177,7 @@ paths:
                 - type: object
                   properties:
                     data:
-                      $ref: '#/components/schemas/CurrentUser'
+                      $ref: '#/components/schemas/LoginResult'
                   required:
                   - data
         '400':
@@ -188,7 +195,7 @@ paths:
       - Auth
       summary: Logout
       operationId: postAuthLogout
-      description: Revokes the refresh-token family and clears cookies.
+      description: Revokes the refresh-token family and clears cookies (web) / invalidates the bearer session (mobile).
       responses:
         '204':
           description: Session revoked, cookies cleared
@@ -207,7 +214,16 @@ paths:
       - Auth
       summary: Refresh session
       operationId: postAuthRefresh
-      description: Rotates the refresh token (reuse of an old token revokes the whole family). Reads `sb_rt` cookie.
+      description: Rotates the refresh token (reuse of an old token revokes the whole family). Web reads the `sb_rt` cookie; mobile sends `refreshToken`
+        in the body.
+      parameters:
+      - $ref: '#/components/parameters/ClientType'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
       responses:
         '200':
           description: Success
@@ -219,13 +235,7 @@ paths:
                 - type: object
                   properties:
                     data:
-                      type: object
-                      properties:
-                        expiresAt:
-                          type: string
-                          format: date-time
-                      required:
-                      - expiresAt
+                      $ref: '#/components/schemas/LoginResult'
                   required:
                   - data
         '400':
@@ -5745,7 +5755,7 @@ paths:
       summary: Record wastage
       operationId: postWastage
       description: |-
-        Above `wastage.approvalThreshold` value requires `wastage.approve` or creates a pending item for the manager.
+        Above `wastage.approvalThreshold` the record is created as PENDING_APPROVAL (no stock posted) unless the recorder holds `wastage.approve`; see POST /wastage/{id}/approve.
 
         **Permission:** `wastage.record`
 
@@ -5786,6 +5796,115 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
       x-permission: wastage.record
+      x-phase: 2
+  /wastage/{id}/approve:
+    post:
+      tags:
+      - Expiry & Wastage
+      summary: Approve pending wastage
+      operationId: postWastageByIdApprove
+      description: |-
+        Posts the WASTAGE ledger row for a record held as PENDING_APPROVAL because its value exceeded `wastage.approvalThreshold`. Approver must differ from the recorder (SOD-1).
+
+        **Permission:** `wastage.approve`
+
+        **Idempotent:** requires `Idempotency-Key`.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/BranchHeader'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/WastageRecord'
+                  required:
+                  - data
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/BusinessRuleViolation'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      x-permission: wastage.approve
+      x-phase: 2
+  /wastage/{id}/reject:
+    post:
+      tags:
+      - Expiry & Wastage
+      summary: Reject pending wastage
+      operationId: postWastageByIdReject
+      description: |-
+        No stock movement is posted; the recorder is notified.
+
+        **Permission:** `wastage.approve`
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/BranchHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/WastageRecord'
+                  required:
+                  - data
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+      x-permission: wastage.approve
       x-phase: 2
   /wastage/report:
     get:
@@ -11545,6 +11664,11 @@ components:
       in: header
       name: X-CSRF-Token
       description: Must equal the sb_csrf cookie on non-GET requests
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Mobile (Flutter) token mode; see the Auth tag
   parameters:
     BranchHeader:
       name: X-Branch-Id
@@ -11689,6 +11813,16 @@ components:
         type: string
         format: date
       description: Defaults to current business date
+    ClientType:
+      name: X-Client-Type
+      in: header
+      schema:
+        type: string
+        enum:
+        - web
+        - mobile
+      description: '`mobile` = token mode: tokens are returned in the body and must be sent as `Authorization: Bearer`. Default `web` = cookie
+        mode.'
   responses:
     BadRequest:
       description: Validation failed (VALIDATION_ERROR) — `details` lists field errors
@@ -14282,6 +14416,12 @@ components:
         wastageDate:
           type: string
           format: date
+        status:
+          type: string
+          enum:
+          - PENDING_APPROVAL
+          - POSTED
+          - REJECTED
         recordedBy:
           $ref: '#/components/schemas/UserRef'
         approvedBy:
@@ -14298,6 +14438,7 @@ components:
       - reason
       - stage
       - wastageDate
+      - status
       - recordedBy
     WastageReport:
       type: object
@@ -19294,3 +19435,40 @@ components:
               type: string
       required:
       - status
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        accessExpiresAt:
+          type: string
+          format: date-time
+        refreshExpiresAt:
+          type: string
+          format: date-time
+      required:
+      - accessToken
+      - refreshToken
+      - accessExpiresAt
+      - refreshExpiresAt
+      description: 'Returned only to native clients (X-Client-Type: mobile). Browsers receive cookies instead.'
+    LoginResult:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/CurrentUser'
+        tokens:
+          oneOf:
+          - $ref: '#/components/schemas/AuthTokens'
+          - type: 'null'
+      required:
+      - user
+      - tokens
+    RefreshRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          description: Mobile clients only; browsers send the sb_rt cookie

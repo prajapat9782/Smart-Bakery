@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Bakery AI — Web wireframes</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+
+<!-- ============================================================ W01 LOGIN -->
+<section class="frame" id="w01-login" style="width:1440px;height:900px;display:grid;grid-template-columns:1fr 1fr">
+  <div class="label">W01 · Login</div>
+  <div style="background:var(--navy);color:#fff;padding:64px;display:flex;flex-direction:column;gap:20px;justify-content:center">
+    <div class="brand" style="font-size:24px"><span class="logo" style="width:40px;height:40px"></span>Smart Bakery AI</div>
+    <div style="font-size:30px;font-weight:700;max-width:460px">Run the bakery on real numbers.</div>
+    <div style="color:#cbd2e1;max-width:420px">Sales, stock, expiry, production and profit in one place, with an AI advisor that shows its evidence.</div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center">
+    <div class="col" style="width:380px;gap:16px">
+      <h1>Sign in</h1>
+      <div class="field"><label>Email or phone</label><div class="input">owner@bakery.in</div></div>
+      <div class="field"><label>Password</label><div class="input">••••••••••</div></div>
+      <div class="row" style="justify-content:space-between"><span class="muted">☐ Keep me signed in on this device</span><span style="color:var(--indigo)">Forgot password?</span></div>
+      <div class="btn p lg block">Sign in</div>
+      <div class="card" style="background:#fff5f5;border-color:#f1b4b4"><b class="down">Account locked for 15 min</b><span class="muted small">Shown after 5 failed attempts (ACCOUNT_LOCKED)</span></div>
+      <div class="muted small">After sign-in: if the user has roles in more than one branch, a branch picker appears. Cashiers land on POS, others on Dashboard.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W02 DASHBOARD -->
+<section class="frame web" id="w02-dashboard" data-active="Dashboard">
+  <div class="label">W02 · Owner dashboard</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb"><b>Dashboard</b></span><span class="spacer"></span>
+      <span class="chip on">Today</span><span class="chip">7 days</span><span class="chip">30 days</span><span class="chip">Custom ▾</span>
+      <span class="chip">All categories ▾</span><span class="chip">vs previous period ▾</span><span class="btn">Main branch ▾</span><span class="avatar"></span></div>
+    <div class="content">
+      <div class="row">
+        <div class="card kpi grow"><h3>Net sales</h3><div class="v num">₹48,250</div><div class="d up">▲ 12.4% vs prev</div></div>
+        <div class="card kpi grow"><h3>Gross profit</h3><div class="v num">₹21,930</div><div class="d up">▲ 4.1% · 45.4% margin</div></div>
+        <div class="card kpi grow"><h3>Operating result <span class="badge warn">partial</span></h3><div class="v num">₹9,120</div><div class="d muted">Rent for Dec not recorded yet</div></div>
+        <div class="card kpi grow"><h3>Orders · AOV</h3><div class="v num">212 · ₹228</div><div class="d down">▼ 3.0% AOV</div></div>
+        <div class="card kpi grow"><h3>Wastage cost</h3><div class="v num">₹1,840</div><div class="d down">▲ 22% vs prev</div></div>
+        <div class="card kpi grow"><h3>Expiry-risk value</h3><div class="v num">₹3,410</div><div class="d muted">6 batches · 2 critical</div></div>
+      </div>
+      <div class="row" style="height:300px">
+        <div class="card grow"><div class="row"><h2>Sales vs expenses</h2><span class="spacer"></span><span class="chip on">Day</span><span class="chip">Week</span></div><div class="ph grow">Line chart: net sales · gross profit · expenses (Recharts)</div></div>
+        <div class="card ai" style="width:420px"><div class="row"><h2>✦ AI daily summary</h2><span class="spacer"></span><span class="muted small">Yesterday · 23:10</span></div>
+          <div>Sales were <b>₹46,900</b> (+9%), led by Black Forest 1 kg. <b>Chocolate pastry wastage</b> doubled: production exceeded demand on 3 of the last 4 days. <b>Butter</b> will run out in ~4 days.</div>
+          <div class="list"><div class="row"><span class="badge crit">Critical</span><span>2 batches of fresh cream expire today</span></div>
+          <div class="row"><span class="badge warn">High</span><span>Review butter purchase: 6 kg</span></div></div>
+          <div class="row"><span class="btn">Open recommendations (5)</span><span class="btn">Ask AI</span></div>
+          <div class="muted small">Every number links to its source report. Generated only after day close (verified data).</div></div>
+      </div>
+      <div class="row grow">
+        <div class="card grow"><h2>Top products</h2><table><tr><th>Product</th><th class="r">Qty</th><th class="r">Net sales</th><th class="r">Δ</th></tr>
+          <tr><td>Black Forest · 1 kg</td><td class="r">14</td><td class="r">₹9,800</td><td class="r up">+18%</td></tr>
+          <tr><td>Veg patties</td><td class="r">96</td><td class="r">₹3,840</td><td class="r up">+4%</td></tr>
+          <tr><td>Cold coffee</td><td class="r">51</td><td class="r">₹3,570</td><td class="r down">−6%</td></tr></table></div>
+        <div class="card grow"><h2>Stock alerts</h2><table><tr><th>Item</th><th class="r">Available</th><th class="r">Cover</th></tr>
+          <tr><td>Butter (Amul)</td><td class="r">8 kg</td><td class="r"><span class="badge warn">4 days</span></td></tr>
+          <tr><td>Fresh cream</td><td class="r">3 L</td><td class="r"><span class="badge crit">1 day</span></td></tr>
+          <tr><td>Cake boxes 1 kg</td><td class="r">40 pcs</td><td class="r"><span class="badge warn">5 days</span></td></tr></table></div>
+        <div class="card grow"><h2>Expiry alerts</h2><table><tr><th>Batch</th><th class="r">Qty</th><th>Expires</th></tr>
+          <tr><td>Fresh cream · B-1129</td><td class="r">2 L</td><td><span class="badge crit">Today</span></td></tr>
+          <tr><td>Paneer · B-1201</td><td class="r">1.5 kg</td><td><span class="badge warn">Tomorrow</span></td></tr>
+          <tr><td>Chocolate pastry · P-0412</td><td class="r">9 pcs</td><td><span class="badge warn">Tomorrow</span></td></tr></table></div>
+        <div class="card" style="width:260px"><h2>Payment methods</h2><div class="ph grow">Donut: Cash 38% · UPI 54% · Card 8%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="top:440px;left:280px"><b>Permission-aware</b>Profit tiles appear only with dashboard.financials. Managers see sales, stock and expiry.</div>
+</section>
+
+<!-- ============================================================ W03 POS -->
+<section class="frame web" id="w03-pos" data-active="Sales &amp; POS" style="grid-template-columns:64px 1fr">
+  <div class="label">W03 · POS — new sale</div>
+  <aside class="side" data-collapsed="1"></aside>
+  <div class="main">
+    <div class="top"><b>POS · Counter 1</b><span class="badge ok">Session open · Asha · since 07:02</span><span class="spacer"></span>
+      <span class="btn">Held bills (2)</span><span class="btn">Custom order</span><span class="btn">Refund</span><span class="btn">Close session</span></div>
+    <div style="display:grid;grid-template-columns:1fr 460px;flex:1;min-height:0">
+      <div class="content" style="background:var(--fill-2)">
+        <div class="row"><div class="input grow">🔍 Search product or scan barcode…   (F2)</div><span class="btn">⌨ Weight entry (F4)</span></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip on">All</span><span class="chip">Cakes</span><span class="chip">Pastries</span><span class="chip">Cookies</span><span class="chip">Bread</span><span class="chip">Patties</span><span class="chip">Pizza</span><span class="chip">Cold drinks</span><span class="chip">Coffee / Tea</span><span class="chip">Burgers / Sandwiches</span></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+          <script>
+            const items=[["Black Forest","500 g · ₹450",""],["Black Forest","1 kg · ₹850",""],["Chocolate pastry","₹80","9 left"],["Pineapple pastry","₹70",""],["Butter cookies","₹280 / kg","weight"],
+                         ["Veg patties","₹40",""],["Paneer patties","₹55","Out of stock"],["Milk bread","₹45",""],["Margherita","₹220","made to order"],["Cold coffee","₹70","made to order"],
+                         ["Coke 500 ml","₹40",""],["Masala chai","₹25","made to order"],["Veg burger","₹90","made to order"],["Pastry box (6)","₹420",""],["Choco chip","₹30",""]];
+            document.write(items.map(([n,p,s])=>`<div class="card" style="padding:10px;gap:6px;${s==='Out of stock'?'opacity:.45':''}"><div class="ph" style="height:62px">img</div><b>${n}</b><div class="row"><span class="num">${p}</span><span class="spacer"></span>${s?`<span class="badge ${s==='Out of stock'?'crit':s==='9 left'?'warn':''}">${s}</span>`:''}</div></div>`).join(''));
+          </script>
+        </div>
+      </div>
+      <div style="border-left:1px solid var(--line);display:flex;flex-direction:column">
+        <div style="padding:14px;border-bottom:1px solid var(--line)" class="row"><div class="input grow">👤 Customer: 98xxxxxx21 · Priya S. · 320 pts</div><span class="btn">✕</span></div>
+        <div style="flex:1;padding:6px 14px;overflow:hidden">
+          <table><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr>
+            <tr><td><b>Black Forest · 1 kg</b><div class="muted small">Message: "Happy B'day Riya"</div></td><td class="r">− 1 +</td><td class="r num">₹850.00</td></tr>
+            <tr><td><b>Butter cookies</b><div class="muted small">0.350 kg × ₹280</div></td><td class="r">0.350</td><td class="r num">₹98.00</td></tr>
+            <tr><td><b>Cold coffee</b><div class="muted small">+ extra shot</div></td><td class="r">− 2 +</td><td class="r num">₹160.00</td></tr>
+            <tr><td><b>Chocolate pastry</b><div class="small" style="color:var(--warn)">Only 9 left</div></td><td class="r">− 3 +</td><td class="r num">₹240.00</td></tr></table>
+        </div>
+        <div style="padding:14px;border-top:1px solid var(--line)" class="col">
+          <div class="row"><span>Subtotal</span><span class="spacer"></span><span class="num">₹1,348.00</span></div>
+          <div class="row"><span style="color:var(--indigo)">+ Bill discount</span><span class="spacer"></span><span class="num">− ₹0.00</span></div>
+          <div class="row muted"><span>GST incl. (CGST ₹63.40 · SGST ₹63.40)</span><span class="spacer"></span><span class="num">₹126.80</span></div>
+          <div class="row muted"><span>Round off</span><span class="spacer"></span><span class="num">₹0.00</span></div>
+          <div class="row" style="font-size:22px;font-weight:700"><span>Total</span><span class="spacer"></span><span class="num">₹1,348.00</span></div>
+          <div class="row"><span class="btn grow">Cash (F8)</span><span class="btn grow">UPI (F9)</span><span class="btn grow">Card</span><span class="btn grow">Split</span></div>
+          <div class="row"><span class="btn">Hold (F6)</span><span class="btn d">Clear</span><span class="btn p lg grow" style="justify-content:center">Charge ₹1,348.00 (F12)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="top:640px;left:360px"><b>Server-priced cart</b>Each change calls POST /sales/quote (debounced). Charge sends POST /sales with an Idempotency-Key, so a double-click can't create two bills.</div>
+  <div class="note" style="top:640px;left:90px"><b>Stock-aware tiles</b>Out-of-stock items are disabled. Expired or quarantined batches are never counted. "Made to order" items consume their recipe at sale time.</div>
+</section>
+
+<!-- ============================================================ W04 PAYMENT -->
+<section class="frame web" id="w04-payment" data-active="Sales &amp; POS" style="grid-template-columns:64px 1fr">
+  <div class="label">W04 · POS — split payment &amp; receipt</div>
+  <aside class="side" data-collapsed="1"></aside>
+  <div class="main" style="background:rgba(0,0,0,.35);align-items:center;justify-content:center;flex-direction:row;gap:24px">
+    <div class="card" style="width:520px;padding:22px;gap:14px">
+      <div class="row"><h1>Payment</h1><span class="spacer"></span><span class="num" style="font-size:22px;font-weight:700">₹1,348.00</span></div>
+      <table><tr><th>Method</th><th class="r">Amount</th><th>Reference</th><th></th></tr>
+        <tr><td>UPI</td><td class="r num">₹1,000.00</td><td>RRN 4338…5678</td><td>✕</td></tr>
+        <tr><td>Cash</td><td class="r num">₹348.00</td><td class="muted">Tendered ₹500 → change ₹152</td><td>✕</td></tr></table>
+      <div class="row"><span class="btn">+ Cash</span><span class="btn">+ UPI</span><span class="btn">+ Card</span><span class="btn">+ Credit (needs customer)</span><span class="btn">Redeem 320 pts</span></div>
+      <div class="row"><span class="muted">Remaining</span><span class="spacer"></span><b class="up num">₹0.00</b></div>
+      <div class="card" style="background:#fff5f5;border-color:#f1b4b4;padding:10px"><b class="down">Only 1 Chocolate pastry left</b><span class="small muted">Another counter just sold 2. Edit the cart and try again (INSUFFICIENT_STOCK).</span></div>
+      <div class="row"><span class="btn">Back</span><span class="spacer"></span><span class="btn p lg">Complete sale</span></div>
+    </div>
+    <div class="card" style="width:300px;padding:18px;gap:6px;font-family:monospace;font-size:11px">
+      <b style="text-align:center">SWEET CRUMBS BAKERY</b><div style="text-align:center">GSTIN 08ABCDE1234F1Z5</div><div style="text-align:center">TAX INVOICE</div>
+      <div>MAIN/INV/2026-27/00213 · 02-12-2026 11:41</div><div class="line" style="height:1px;background:#999"></div>
+      <div>Black Forest 1kg   1 x 850   850.00</div><div>Butter cookies .350kg      98.00</div><div>Cold coffee        2 x 80   160.00</div><div>Choc pastry        3 x 80   240.00</div>
+      <div class="line" style="height:1px;background:#999"></div><div>HSN 1905 18%  CGST 63.40 SGST 63.40</div><div><b>TOTAL ₹1,348.00</b></div><div>UPI 1000.00  CASH 348.00</div>
+      <div class="ph" style="height:70px;margin-top:6px">UPI/receipt QR</div><div style="text-align:center">Points earned: 13</div>
+      <div class="row" style="font-family:inherit"><span class="btn grow">Print (80 mm)</span><span class="btn grow">Share</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W05 INVENTORY / EXPIRY -->
+<section class="frame web" id="w05-inventory" data-active="Inventory">
+  <div class="label">W05 · Inventory — batches &amp; expiry</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Inventory / <b>Batches &amp; expiry</b></span><span class="spacer"></span><span class="btn">Stock count</span><span class="btn">Adjustment</span><span class="btn p">Receive goods</span></div>
+    <div class="content">
+      <div class="tabs"><span class="tab">Stock overview</span><span class="tab on">Batches &amp; expiry</span><span class="tab">Ledger</span><span class="tab">Adjustments</span><span class="tab">Counts</span><span class="tab">Wastage</span></div>
+      <div class="row">
+        <div class="card kpi grow"><h3>Warning (≤ 3 days)</h3><div class="v">11</div></div>
+        <div class="card kpi grow"><h3>Critical (≤ 1 day)</h3><div class="v down">4</div></div>
+        <div class="card kpi grow"><h3>Expired</h3><div class="v down">2</div><div class="d muted">blocked from sale & production</div></div>
+        <div class="card kpi grow"><h3>Quarantined</h3><div class="v">1</div></div>
+        <div class="card kpi grow"><h3>At-risk value</h3><div class="v">₹3,410</div><div class="d muted">forecast use before expiry</div></div>
+      </div>
+      <div class="row"><div class="input" style="width:280px">🔍 Item or batch no.</div><span class="chip">Type: All ▾</span><span class="chip on">Status: Available, Quarantined ▾</span><span class="chip">Expiring ≤ 3 days</span><span class="spacer"></span><span class="btn">Export</span></div>
+      <div class="card" style="padding:0;flex:1">
+        <table><tr><th>Item</th><th>Batch</th><th>Source</th><th class="r">Remaining</th><th class="r">Reserved</th><th class="r">Unit cost</th><th>Expiry</th><th>Risk</th><th>Status</th><th></th></tr>
+          <tr><td>Fresh cream</td><td>B-1129</td><td>GRN-0087 · Amul</td><td class="r">2.000 L</td><td class="r">0.500</td><td class="r">₹0.21/ml</td><td><span class="badge crit">Today 18:00</span></td><td>1.2 L unused</td><td><span class="badge ok">Available</span></td><td>⋯</td></tr>
+          <tr><td>Chocolate pastry</td><td>P-0412</td><td>Production PB-0412</td><td class="r">9 pcs</td><td class="r">0</td><td class="r">₹31.40</td><td><span class="badge warn">Tomorrow</span></td><td>3 pcs</td><td><span class="badge ok">Available</span></td><td>⋯</td></tr>
+          <tr><td>Paneer</td><td>B-1201</td><td>GRN-0091 · Local dairy</td><td class="r">1.500 kg</td><td class="r">1.000</td><td class="r">₹0.36/g</td><td><span class="badge warn">Tomorrow</span></td><td>—</td><td><span class="badge ok">Available</span></td><td>⋯</td></tr>
+          <tr><td>Maida</td><td>B-1150</td><td>GRN-0089</td><td class="r">48.000 kg</td><td class="r">10.000</td><td class="r">₹0.04/g</td><td>12-Jan-2027</td><td>—</td><td><span class="badge ok">Available</span></td><td>⋯</td></tr>
+          <tr><td>Eggs</td><td>B-1177</td><td>GRN-0090</td><td class="r">60 pcs</td><td class="r">0</td><td class="r">₹6.20</td><td>05-Dec</td><td>—</td><td><span class="badge warn">Quarantined</span></td><td>⋯</td></tr>
+          <tr style="opacity:.6"><td>Fresh cream</td><td>B-1102</td><td>GRN-0081</td><td class="r">0.800 L</td><td class="r">0</td><td class="r">₹0.20/ml</td><td><span class="badge crit">Expired 01-Dec</span></td><td>—</td><td><span class="badge crit">Expired</span></td><td><span class="btn d">Dispose</span></td></tr></table>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="top:640px;left:1170px"><b>Row menu ⋯</b>View ledger · Quarantine · Return to supplier · Record wastage. "Release quarantine" needs inventory.quarantine_release.</div>
+</section>
+
+<!-- ============================================================ W06 GRN -->
+<section class="frame web" id="w06-grn" data-active="Purchase">
+  <div class="label">W06 · Purchase — receive goods (GRN)</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Purchase / PO-2026-0042 / <b>Receive goods</b></span><span class="spacer"></span><span class="badge ind">Approved · sent 30-Nov</span></div>
+    <div class="content">
+      <div class="row">
+        <div class="field grow"><label>Supplier</label><div class="input">Shree Dairy Distributors</div></div>
+        <div class="field grow"><label>Received at</label><div class="input">02-Dec-2026 09:15</div></div>
+        <div class="field grow"><label>Supplier invoice no.</label><div class="input">SDD/4471</div></div>
+        <div class="field grow"><label>Invoice date</label><div class="input">01-Dec-2026</div></div>
+        <div class="field grow"><label>Invoice photo</label><div class="input">📎 invoice.jpg</div></div>
+      </div>
+      <div class="card" style="padding:0">
+        <table><tr><th>Item</th><th class="r">Ordered</th><th class="r">Pending</th><th class="r">Received</th><th class="r">Accepted</th><th class="r">Rejected</th><th>Reject reason</th><th>Batch no.</th><th>Mfg</th><th>Expiry *</th><th class="r">Unit price</th><th class="r">Line total</th></tr>
+          <tr><td>Butter 500 g</td><td class="r">20 pcs</td><td class="r">20</td><td class="r"><span class="input">20</span></td><td class="r"><span class="input">18</span></td><td class="r">2</td><td><span class="input">Damaged pack</span></td><td><span class="input">AMB2611</span></td><td>26-Nov</td><td><span class="input">25-Feb</span></td><td class="r">₹270.00</td><td class="r">₹4,860.00</td></tr>
+          <tr><td>Fresh cream 1 L</td><td class="r">10 L</td><td class="r">10</td><td class="r"><span class="input">6</span></td><td class="r"><span class="input">6</span></td><td class="r">0</td><td></td><td><span class="input">FC1201</span></td><td>01-Dec</td><td><span class="input">08-Dec</span></td><td class="r">₹210.00</td><td class="r">₹1,260.00</td></tr>
+          <tr><td>Paneer</td><td class="r">5 kg</td><td class="r">5</td><td class="r"><span class="input">5</span></td><td class="r"><span class="input">5</span></td><td class="r">0</td><td></td><td><span class="input">PN0212</span></td><td>02-Dec</td><td><span class="input" style="border-color:var(--crit)">— required</span></td><td class="r">₹360.00</td><td class="r">₹1,800.00</td></tr></table>
+      </div>
+      <div class="row">
+        <div class="card grow"><h2>Checks</h2>
+          <div class="row"><span class="badge warn">Partial</span><span>Fresh cream: 4 L still pending. The PO stays <b>Partially received</b> unless you close it short.</span></div>
+          <div class="row"><span class="badge crit">Required</span><span>Expiry date is mandatory for perishable, batch-tracked items.</span></div>
+          <div class="row"><span class="badge ind">Price</span><span>Butter unit price is 3.8% above the last GRN (₹260). It will be recorded in the price history.</span></div></div>
+        <div class="card" style="width:360px"><div class="row"><span>Subtotal</span><span class="spacer"></span><span>₹7,920.00</span></div><div class="row muted"><span>GST</span><span class="spacer"></span><span>₹396.00</span></div><div class="row muted"><span>Freight / other</span><span class="spacer"></span><span class="input" style="width:100px">₹0</span></div>
+          <div class="row" style="font-weight:700;font-size:16px"><span>Payable</span><span class="spacer"></span><span>₹8,316.00</span></div><div class="muted small">Due 16-Dec (15-day terms)</div>
+          <div class="row"><span class="btn">☐ Close PO short</span><span class="spacer"></span><span class="btn p">Post GRN</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="top:470px;left:270px"><b>Post GRN</b>One transaction creates 3 inventory batches and PURCHASE_RECEIPT ledger rows, updates weighted-average cost, PO quantities and the supplier payable.</div>
+</section>
+
+<!-- ============================================================ W07 RECIPE -->
+<section class="frame web" id="w07-recipe" data-active="Production">
+  <div class="label">W07 · Recipe — version editor &amp; costing</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Production / Recipes / <b>Black Forest Cake 1 kg</b></span><span class="spacer"></span><span class="chip">v3 · Active</span><span class="chip on">v4 · Draft</span><span class="btn">Compare v3 ↔ v4</span><span class="btn p">Submit for activation</span></div>
+    <div class="content">
+      <div class="row">
+        <div class="field" style="width:160px"><label>Expected yield</label><div class="input">4 pcs (1 kg)</div></div>
+        <div class="field" style="width:140px"><label>Standard loss %</label><div class="input">3.00</div></div>
+        <div class="field" style="width:160px"><label>Labour / batch</label><div class="input">₹180.00</div></div>
+        <div class="field" style="width:160px"><label>Overhead / batch</label><div class="input">₹90.00</div></div>
+        <div class="field grow"><label>Change note</label><div class="input">Switch to 35% fat cream; reduce sugar 10%</div></div>
+      </div>
+      <div class="row grow">
+        <div class="card grow" style="padding:0"><table><tr><th>Ingredient</th><th>Type</th><th class="r">Qty / yield</th><th>Unit</th><th class="r">Wastage %</th><th class="r">Unit cost</th><th class="r">Cost</th><th class="r">Share</th></tr>
+          <tr><td>Chocolate sponge (semi-finished)</td><td>Semi</td><td class="r">1.600</td><td>kg</td><td class="r">2</td><td class="r">₹0.19/g</td><td class="r">₹310.08</td><td class="r">31%</td></tr>
+          <tr><td>Whipping cream 35%</td><td>Raw</td><td class="r">1.200</td><td>L</td><td class="r">5</td><td class="r">₹0.23/ml</td><td class="r">₹289.80</td><td class="r">29%</td></tr>
+          <tr><td>Dark chocolate</td><td>Raw</td><td class="r">0.300</td><td>kg</td><td class="r">0</td><td class="r">₹0.62/g</td><td class="r">₹186.00</td><td class="r">19%</td></tr>
+          <tr><td>Cherries (tinned)</td><td>Raw</td><td class="r">0.400</td><td>kg</td><td class="r">0</td><td class="r">₹0.28/g</td><td class="r">₹112.00</td><td class="r">11%</td></tr>
+          <tr><td>Sugar</td><td>Raw</td><td class="r">0.180</td><td>kg</td><td class="r">0</td><td class="r">₹0.045/g</td><td class="r">₹8.10</td><td class="r">1%</td></tr>
+          <tr><td>Cake box 1 kg + board</td><td>Packaging</td><td class="r">4</td><td>pcs</td><td class="r">0</td><td class="r">₹22.00</td><td class="r">₹88.00</td><td class="r">9%</td></tr>
+          <tr><td colspan="8" style="color:var(--indigo)">+ Add ingredient</td></tr></table></div>
+        <div class="col" style="width:340px">
+          <div class="card"><h2>Cost per batch (4 pcs)</h2>
+            <div class="row"><span>Material</span><span class="spacer"></span><span>₹993.98</span></div><div class="row"><span>Labour + overhead</span><span class="spacer"></span><span>₹270.00</span></div>
+            <div class="row" style="font-weight:700"><span>Total</span><span class="spacer"></span><span>₹1,263.98</span></div>
+            <div class="row"><span>Cost per cake</span><span class="spacer"></span><b>₹315.99</b></div>
+            <div class="row"><span>Selling price (excl. GST)</span><span class="spacer"></span><span>₹720.34</span></div>
+            <div class="row"><span>Contribution / cake</span><span class="spacer"></span><b class="up">₹404.35 · 56.1%</b></div>
+            <div class="muted small">Basis: weighted-average cost ▾ · v3 was 58.4% (−2.3 pts)</div></div>
+          <div class="card"><h2>Instructions</h2><div class="ph" style="height:150px">Rich-text steps · prep time 95 min</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="top:120px;left:1080px"><b>Versioning</b>Active versions are read-only. Activation (recipes.approve) archives v3. Past sales keep the v3 cost snapshot.</div>
+</section>
+
+<!-- ============================================================ W08 PRODUCTION -->
+<section class="frame web" id="w08-production" data-active="Production">
+  <div class="label">W08 · Production — plan &amp; complete batch</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Production / <b>Plan · Wed 03-Dec</b></span><span class="spacer"></span><span class="btn">✦ Suggested plan</span><span class="btn p">+ Production order</span></div>
+    <div class="content">
+      <div class="card ai"><div class="row"><h2>✦ Suggested plan for tomorrow</h2><span class="muted small">forecast + confirmed orders + min display − sellable stock, rounded to yield</span><span class="spacer"></span><span class="btn">Create selected as drafts</span></div>
+        <table><tr><th>☐</th><th>Product</th><th class="r">Forecast (range)</th><th class="r">Orders</th><th class="r">In stock</th><th class="r">Suggested</th><th>Ingredients</th><th>Confidence</th></tr>
+          <tr><td>☑</td><td>Veg patties</td><td class="r">92 (80–105)</td><td class="r">0</td><td class="r">12</td><td class="r"><b>96</b></td><td><span class="badge ok">OK</span></td><td><span class="badge ok">High</span></td></tr>
+          <tr><td>☑</td><td>Chocolate pastry</td><td class="r">18 (12–25)</td><td class="r">6</td><td class="r">9</td><td class="r"><b>16</b></td><td><span class="badge ok">OK</span></td><td><span class="badge">Medium</span></td></tr>
+          <tr><td>☐</td><td>Black Forest 1 kg</td><td class="r">5 (3–8)</td><td class="r">3</td><td class="r">1</td><td class="r"><b>8</b></td><td><span class="badge crit">Cream short 1.4 L</span></td><td><span class="badge warn">Low</span></td></tr></table></div>
+      <div class="row grow">
+        <div class="card" style="width:430px;padding:0"><table><tr><th>Order</th><th>Product</th><th class="r">Planned</th><th>Status</th></tr>
+          <tr><td>PRD-0118</td><td>Milk bread</td><td class="r">40</td><td><span class="badge ok">Completed</span></td></tr>
+          <tr style="background:#eef2ff"><td>PRD-0119</td><td>Chocolate pastry</td><td class="r">24</td><td><span class="badge ind">In progress</span></td></tr>
+          <tr><td>PRD-0120</td><td>Veg patties</td><td class="r">96</td><td><span class="badge">Approved</span></td></tr>
+          <tr><td>PRD-0121</td><td>Black Forest 1 kg</td><td class="r">4</td><td><span class="badge warn">Pending approval</span></td></tr></table></div>
+        <div class="card grow"><div class="row"><h2>Complete PRD-0119 · batch PB-0419</h2><span class="spacer"></span><span class="muted">Recipe v2 · started 06:40 by Ravi</span></div>
+          <div class="row"><div class="field"><label>Good output</label><div class="input">22 pcs</div></div><div class="field"><label>Rejected</label><div class="input">2 pcs</div></div><div class="field"><label>Expiry</label><div class="input">05-Dec 20:00</div></div><div class="field"><label>Labour</label><div class="input">₹120</div></div></div>
+          <table><tr><th>Ingredient</th><th class="r">Planned</th><th class="r">Actual</th><th>Batches (FEFO)</th><th class="r">Variance</th></tr>
+            <tr><td>Chocolate sponge</td><td class="r">1.800 kg</td><td class="r"><span class="input">1.850</span></td><td>SF-0217 (1.2) · SF-0219 (0.65)</td><td class="r down">+2.8%</td></tr>
+            <tr><td>Whipping cream</td><td class="r">0.900 L</td><td class="r"><span class="input">0.900</span></td><td>FC1201</td><td class="r">0%</td></tr>
+            <tr><td>Cocoa powder</td><td class="r">0.120 kg</td><td class="r"><span class="input">0.110</span></td><td>B-1098</td><td class="r up">−8.3%</td></tr></table>
+          <div class="row"><span class="muted">Actual cost ₹714.20 → <b>₹32.46 / pc</b> (std ₹31.40)</span><span class="spacer"></span><span class="btn">Record wastage</span><span class="btn p">Complete batch</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W09 AI RECOMMENDATIONS -->
+<section class="frame web" id="w09-ai-reco" data-active="AI Intelligence">
+  <div class="label">W09 · AI — recommendations inbox</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">AI Intelligence / <b>Recommendations</b></span><span class="spacer"></span><span class="chip on">Pending (5)</span><span class="chip">Accepted</span><span class="chip">Completed</span><span class="chip">Rejected</span><span class="chip">Priority ▾</span><span class="chip">Type ▾</span></div>
+    <div style="display:grid;grid-template-columns:440px 1fr;flex:1;min-height:0">
+      <div class="content" style="border-right:1px solid var(--line);background:var(--fill-2)">
+        <div class="card prio-crit"><div class="row"><span class="badge crit">Critical</span><span class="badge">Expiry</span><span class="spacer"></span><span class="muted small">06:00</span></div><b>2 L fresh cream expires today, about 1.2 L will go unused</b></div>
+        <div class="card prio-high" style="outline:2px solid var(--indigo)"><div class="row"><span class="badge warn">High</span><span class="badge">Purchase</span><span class="spacer"></span><span class="muted small">06:00</span></div><b>Butter stock may run out soon</b><span class="muted">Review purchase of 6 kg</span></div>
+        <div class="card prio-high"><div class="row"><span class="badge warn">High</span><span class="badge">Production</span></div><b>Reduce chocolate pastry batch by ~25%</b></div>
+        <div class="card"><div class="row"><span class="badge">Medium</span><span class="badge">Price review</span></div><b>Cold coffee margin fell 6 pts (milk +12%)</b></div>
+        <div class="card"><div class="row"><span class="badge">Low</span><span class="badge">New product</span></div><b>Test a weekend eggless brownie (ingredients in stock)</b></div>
+      </div>
+      <div class="content">
+        <div class="row"><h1>Butter stock may run out soon</h1><span class="spacer"></span><span class="badge warn">High</span><span class="badge ind">Confidence: Medium (0.72)</span></div>
+        <div class="row">
+          <div class="card grow"><h3>Evidence</h3>
+            <table><tr><td>Usable stock</td><td class="r"><b>8 kg</b></td><td class="muted small">get_inventory_status · now</td></tr>
+              <tr><td>Forecast usage</td><td class="r"><b>2 kg/day</b> (1.6–2.5)</td><td class="muted small">ETS model v1.2 · WAPE 18%</td></tr>
+              <tr><td>Incoming (confirmed POs)</td><td class="r"><b>0 kg</b></td><td class="muted small">purchase orders</td></tr>
+              <tr><td>Supplier lead time</td><td class="r"><b>2 days</b></td><td class="muted small">Shree Dairy · on-time 92%</td></tr>
+              <tr><td>Predicted stock-out</td><td class="r"><b>06-Dec</b></td><td class="muted small">before the weekend peak</td></tr></table></div>
+          <div class="card" style="width:360px"><h3>Recommendation</h3><div>Review a purchase of <b>6 kg</b> (12 × 500 g packs, MOQ 10) from Shree Dairy at ~₹270/pack.</div>
+            <h3>Assumptions</h3><div class="muted">No large butter-cake custom orders beyond the 3 confirmed. Price is the same as the last GRN.</div>
+            <h3>Estimated impact</h3><div>Avoids an estimated ₹4,200 in lost cookie/cake sales over the weekend.</div></div>
+        </div>
+        <div class="card"><h3>Proposed action</h3><div class="row"><span>Create <b>purchase requisition draft</b> → normal PO approval applies. Requires <code>purchase.requisition</code>.</span></div>
+          <div class="row"><span class="btn d">Reject…</span><span class="btn">Ask AI why</span><span class="spacer"></span><span class="btn">Accept</span><span class="btn p">Accept &amp; create draft</span></div></div>
+        <div class="card"><h3>History &amp; outcome tracking</h3><div class="muted">Created 06:00 by forecast job · after execution: compares actual usage, remaining stock, wastage and purchase price after 7 days.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W10 AI CHAT -->
+<section class="frame web" id="w10-ai-chat" data-active="AI Intelligence">
+  <div class="label">W10 · AI — assistant</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">AI Intelligence / <b>Assistant</b></span><span class="spacer"></span><span class="chip">Period: Last 30 days ▾</span><span class="btn">New chat</span></div>
+    <div style="display:grid;grid-template-columns:260px 1fr;flex:1;min-height:0">
+      <div class="content" style="border-right:1px solid var(--line);background:var(--fill-2)"><h3>Recent</h3><div>Which products cause most wastage?</div><div class="muted">Peak hours this week</div><div class="muted">What should I buy today?</div><div class="muted">Why did margin drop in Nov?</div></div>
+      <div class="content" style="padding:24px 80px">
+        <div class="row" style="justify-content:flex-end"><div class="card" style="background:#eef2ff;border:0;max-width:520px">Which products are causing the most wastage?</div></div>
+        <div class="card ai" style="max-width:820px">
+          <div class="muted small">Used: get_wastage_report ✓ · get_demand_forecast ✓</div>
+          <div><b>Chocolate pastry</b> has the highest recorded wastage cost in the last 30 days: <b>₹1,250</b> (38% of all display wastage). Production exceeded recorded demand on 9 of 30 days, mostly Mon–Wed.</div>
+          <table><tr><th>Product</th><th class="r">Wasted</th><th class="r">Cost</th><th>Main reason</th></tr><tr><td>Chocolate pastry</td><td class="r">41 pcs</td><td class="r">₹1,250</td><td>Unsold end of day</td></tr><tr><td>Fresh cream</td><td class="r">3.1 L</td><td class="r">₹650</td><td>Expired</td></tr><tr><td>Milk bread</td><td class="r">22</td><td class="r">₹480</td><td>Unsold end of day</td></tr></table>
+          <div><b>Suggestion:</b> reduce the Mon–Wed chocolate pastry batch by ~10% and compare wastage next week.</div>
+          <div class="row"><span class="badge">Source period 02-Nov → 01-Dec</span><span class="badge">Data sufficiency: Medium</span><span style="color:var(--indigo)">Open wastage report ↗</span><span class="spacer"></span><span>👍 👎</span></div>
+          <div class="row"><span class="btn">Create production adjustment draft</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip">What should I purchase today?</span><span class="chip">Batches expiring this week</span><span class="chip">Lowest-margin products</span><span class="chip">Ideas to raise weekday sales</span></div>
+        <div class="row"><div class="input grow">Ask about sales, stock, profit or growth…</div><span class="btn p">Send</span></div>
+        <div class="muted small">Answers use only your bakery's verified data through permission-checked tools. When data is insufficient, the assistant says so.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W11 FINANCE P&L -->
+<section class="frame web" id="w11-finance" data-active="Finance">
+  <div class="label">W11 · Finance — P&amp;L and expenses</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Finance / <b>Profit &amp; loss</b></span><span class="spacer"></span><span class="chip">November 2026 ▾</span><span class="chip">vs October ▾</span><span class="btn">Export</span><span class="btn p">+ Expense</span></div>
+    <div class="content">
+      <div class="tabs"><span class="tab on">Profit &amp; loss</span><span class="tab">Expenses</span><span class="tab">Cash flow</span><span class="tab">Receivables</span><span class="tab">Day closings</span><span class="tab">GST summary</span></div>
+      <div class="row grow">
+        <div class="card grow" style="padding:0"><table>
+          <tr><th>Operational P&amp;L</th><th class="r">Nov</th><th class="r">Oct</th><th class="r">Δ</th></tr>
+          <tr><td>Gross sales</td><td class="r">₹13,42,500</td><td class="r">₹12,10,300</td><td class="r up">+10.9%</td></tr>
+          <tr><td class="muted">− Discounts</td><td class="r">₹38,200</td><td class="r">₹31,000</td><td class="r"></td></tr>
+          <tr><td class="muted">− Returns</td><td class="r">₹6,900</td><td class="r">₹5,100</td><td class="r"></td></tr>
+          <tr style="font-weight:700"><td>Net sales</td><td class="r">₹12,97,400</td><td class="r">₹11,74,200</td><td class="r up">+10.5%</td></tr>
+          <tr><td class="muted">− Cost of goods sold</td><td class="r">₹7,04,300</td><td class="r">₹6,23,600</td><td class="r"></td></tr>
+          <tr style="font-weight:700"><td>Gross profit · 45.7%</td><td class="r">₹5,93,100</td><td class="r">₹5,50,600</td><td class="r up">+7.7%</td></tr>
+          <tr><td class="muted">− Rent · Salaries · Electricity · Gas · Other</td><td class="r">₹3,21,800</td><td class="r">₹3,12,400</td><td class="r"></td></tr>
+          <tr style="font-weight:700"><td>Operating profit · 20.9%</td><td class="r">₹2,71,300</td><td class="r">₹2,38,200</td><td class="r up">+13.9%</td></tr>
+          <tr><td class="muted small" colspan="4">Not included: depreciation, loan interest, income tax. This is an operational summary, not audited accounts.</td></tr></table></div>
+        <div class="col" style="width:380px"><div class="card"><h2>Margin bridge Oct → Nov</h2><div class="ph" style="height:180px">Waterfall: price +1.1 · ingredient cost −1.6 · wastage −0.3 · discount −0.2 · mix +0.4</div></div>
+          <div class="card ai"><h2>✦ Why did margin move?</h2><div class="muted">Dairy prices rose 9% (butter, cream), offset partly by higher cake mix. <span style="color:var(--indigo)">Open profit analysis ↗</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ W12 SETTINGS ROLES -->
+<section class="frame web" id="w12-roles" data-active="Settings">
+  <div class="label">W12 · Settings — users, roles &amp; permissions</div>
+  <aside class="side"></aside>
+  <div class="main">
+    <div class="top"><span class="crumb">Settings / <b>Roles &amp; permissions</b></span><span class="spacer"></span><span class="btn">+ Custom role</span><span class="btn p">Save changes</span></div>
+    <div class="content">
+      <div class="tabs"><span class="tab">Business</span><span class="tab">Users</span><span class="tab on">Roles &amp; permissions</span><span class="tab">Taxes</span><span class="tab">Units</span><span class="tab">Payment accounts</span><span class="tab">Notifications</span><span class="tab">Printers</span></div>
+      <div class="card" style="padding:0;flex:1"><table>
+        <tr><th>Permission</th><th class="r">Owner</th><th class="r">Manager</th><th class="r">Cashier</th><th class="r">Baker</th><th class="r">Inventory</th><th class="r">Purchase</th><th class="r">Accountant</th></tr>
+        <tr><td colspan="8"><b>POS &amp; sales</b></td></tr>
+        <tr><td>Create, hold and complete sales <span class="muted small">sales.create</span></td><td class="r">🔒✅</td><td class="r">☑</td><td class="r">☑</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td></tr>
+        <tr><td>Discount above limit <span class="muted small">sales.discount_override</span></td><td class="r">🔒✅</td><td class="r">☑</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td></tr>
+        <tr><td>Approve refunds <span class="muted small">sales.refund_approve</span></td><td class="r">🔒✅</td><td class="r">☑</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td></tr>
+        <tr><td colspan="8"><b>Purchasing</b></td></tr>
+        <tr><td>Approve purchase orders <span class="muted small">purchase.approve</span></td><td class="r">🔒✅</td><td class="r">☑</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td></tr>
+        <tr><td>Record supplier payments <span class="muted small">purchase.pay</span></td><td class="r">🔒✅</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☑</td></tr>
+        <tr><td colspan="8"><b>Catalog</b></td></tr>
+        <tr><td>Change selling prices <span class="muted small">catalog.price_change</span></td><td class="r">🔒✅</td><td class="r" style="background:#fff7c2">☑ <span class="small">changed</span></td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td><td class="r">☐</td></tr>
+        <tr><td colspan="8" class="muted">… 88 permissions grouped by module (see docs/rbac/PERMISSION_MATRIX.md)</td></tr></table></div>
+      <div class="card" style="background:#fff7c2;border-color:#e5d66b"><b>Review changes before saving</b><span>Manager gains <code>catalog.price_change</code> in Main branch. 3 users affected. This will be recorded in the audit log.</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// inject sidebar into every web frame
+const NAV = ["Dashboard","Sales & POS","Products","Inventory","Purchase","Production","Customers","Finance","Reports","AI Intelligence","Settings"];
+document.querySelectorAll("section.web").forEach(f => {
+  const active = f.dataset.active, side = f.querySelector(".side");
+  if (side.dataset.collapsed) {
+    side.style.padding = "16px 10px";
+    side.innerHTML = '<span class="logo" style="margin:0 auto 12px"></span>' + NAV.map(n => `<div class="nav ${n===active?'on':''}" style="justify-content:center;padding:10px 0" title="${n}"></div>`).join("");
+    return;
+  }
+  side.innerHTML = '<div class="brand"><span class="logo"></span>Smart Bakery AI</div>' +
+    NAV.map(n => `<div class="nav ${n===active?'on':''}">${n}${n==="AI Intelligence"?'<span class="badge ind">5</span>':''}${n==="Purchase"?'<span class="badge warn">2</span>':''}</div>`).join("") +
+    '<div class="grow"></div><div class="nav">🔔 Notifications <span class="badge crit">3</span></div><div class="nav">Main branch · Owner</div>';
+});
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 > Generated from `openapi.yaml` by `tools/gen_endpoints.py`. Base URL `/api/v1`. 🔁 = needs an `Idempotency-Key` header. Phase = PRD roadmap phase (§17). Full schemas: `api-reference.html`.
 
-**246 operations** across 23 modules.
+**248 operations** across 23 modules.
 
 | Module | Operations |
 |---|---|
@@ -18,7 +18,7 @@
 | [Sales](#sales) | 16 |
 | [Custom Orders](#custom-orders) | 8 |
 | [Inventory](#inventory) | 22 |
-| [Expiry & Wastage](#expiry--wastage) | 10 |
+| [Expiry & Wastage](#expiry--wastage) | 12 |
 | [Suppliers](#suppliers) | 8 |
 | [Purchase](#purchase) | 29 |
 | [Recipes](#recipes) | 9 |
@@ -40,7 +40,11 @@ Health and metadata
 
 ## Auth
 
-Login, sessions and current user (PRD §9.2). Cookies: `sb_at` (access JWT, 15 min, HttpOnly, Secure, SameSite=Strict, Path=/api) and `sb_rt` (refresh token, 7 days, Path=/api/v1/auth). State-changing requests must send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf` cookie.
+Login, sessions and current user (PRD §9.2).
+
+**Web (cookie mode):** `sb_at` access JWT (15 min, HttpOnly, Secure, SameSite=Strict, Path=/api) and `sb_rt` refresh token (7 days, Path=/api/v1/auth). State-changing requests send `X-CSRF-Token` matching the non-HttpOnly `sb_csrf` cookie.
+
+**Mobile (token mode, Flutter app):** send `X-Client-Type: mobile` on login/refresh. Tokens come back in `tokens`; send `Authorization: Bearer <accessToken>` on every call (no CSRF header needed). Store the refresh token only in Keychain/Keystore (flutter_secure_storage). Refresh rotation and reuse detection are identical in both modes.
 
 | Method | Path | Purpose | Permission | Phase |
 |---|---|---|---|---|
@@ -243,6 +247,8 @@ Expiry monitoring, quarantine, disposal, wastage (PRD §5.4, §9.6)
 | `POST` | `/expiry/dispose` | Record disposal 🔁 | `inventory.dispose` | 2 Core ops |
 | `GET` | `/wastage` | List wastage records | `wastage.view` | 2 Core ops |
 | `POST` | `/wastage` | Record wastage 🔁 | `wastage.record` | 2 Core ops |
+| `POST` | `/wastage/{id}/approve` | Approve pending wastage 🔁 | `wastage.approve` | 2 Core ops |
+| `POST` | `/wastage/{id}/reject` | Reject pending wastage | `wastage.approve` | 2 Core ops |
 | `GET` | `/wastage/report` | Wastage report | `wastage.view` | 2 Core ops |
 
 ## Suppliers
@@ -439,7 +445,7 @@ In-app notifications and rules (PRD §12). Real-time push via Socket.IO namespac
 
 ## Permission codes
 
-88 permission codes to seed into `permissions`: 82 guard whole endpoints (`x-permission`), and 6 are checked inside business rules (marked ⚙). The role-to-permission matrix is the next Phase-0 deliverable.
+88 permission codes to seed into `permissions`: 83 guard whole endpoints (`x-permission`), and 5 are checked inside business rules (marked ⚙). The role-to-permission matrix is the next Phase-0 deliverable.
 
 - **ai**: `ai.admin`, `ai.chat`, `ai.execute`, `ai.financials`, `ai.review`, `ai.view`
 - **audit**: `audit.view`
@@ -460,4 +466,4 @@ In-app notifications and rules (PRD §12). Real-time push via Socket.IO namespac
 - **settings**: `settings.manage`, `settings.view`
 - **suppliers**: `suppliers.manage`
 - **users**: `users.manage`, `users.view`
-- **wastage**: `wastage.approve` ⚙, `wastage.record`, `wastage.view`
+- **wastage**: `wastage.approve`, `wastage.record`, `wastage.view`

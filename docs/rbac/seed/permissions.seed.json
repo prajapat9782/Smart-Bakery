@@ -1,0 +1,908 @@
+{
+  "roles": [
+    {
+      "code": "OWNER",
+      "name": "Owner / Super Admin",
+      "isSystem": true
+    },
+    {
+      "code": "MANAGER",
+      "name": "Manager",
+      "isSystem": true
+    },
+    {
+      "code": "CASHIER",
+      "name": "Cashier",
+      "isSystem": true
+    },
+    {
+      "code": "BAKER",
+      "name": "Baker / Production Staff",
+      "isSystem": true
+    },
+    {
+      "code": "INVENTORY",
+      "name": "Inventory Staff",
+      "isSystem": true
+    },
+    {
+      "code": "PURCHASE_MANAGER",
+      "name": "Purchase Manager",
+      "isSystem": true
+    },
+    {
+      "code": "ACCOUNTANT",
+      "name": "Accountant",
+      "isSystem": true
+    }
+  ],
+  "permissions": [
+    {
+      "code": "users.view",
+      "module": "users",
+      "action": "view",
+      "description": "View staff accounts"
+    },
+    {
+      "code": "users.manage",
+      "module": "users",
+      "action": "manage",
+      "description": "Create/disable users, assign roles, reset passwords"
+    },
+    {
+      "code": "roles.view",
+      "module": "roles",
+      "action": "view",
+      "description": "View roles and their permissions"
+    },
+    {
+      "code": "roles.manage",
+      "module": "roles",
+      "action": "manage",
+      "description": "Create custom roles and change role permissions"
+    },
+    {
+      "code": "branches.manage",
+      "module": "branches",
+      "action": "manage",
+      "description": "Create and edit branches"
+    },
+    {
+      "code": "settings.view",
+      "module": "settings",
+      "action": "view",
+      "description": "View business settings and notification rules"
+    },
+    {
+      "code": "settings.manage",
+      "module": "settings",
+      "action": "manage",
+      "description": "Change settings, units, taxes, thresholds, notification rules"
+    },
+    {
+      "code": "audit.view",
+      "module": "audit",
+      "action": "view",
+      "description": "Search the audit log"
+    },
+    {
+      "code": "dashboard.view",
+      "module": "dashboard",
+      "action": "view",
+      "description": "Owner dashboard (sales, stock, expiry, wastage widgets)"
+    },
+    {
+      "code": "dashboard.financials",
+      "module": "dashboard",
+      "action": "financials",
+      "description": "Profit KPIs and profit trend on the dashboard, field-level"
+    },
+    {
+      "code": "reports.sales",
+      "module": "reports",
+      "action": "sales",
+      "description": "Sales reports (daily, product-wise, hourly)"
+    },
+    {
+      "code": "reports.purchase",
+      "module": "reports",
+      "action": "purchase",
+      "description": "Purchase analytics"
+    },
+    {
+      "code": "reports.production",
+      "module": "reports",
+      "action": "production",
+      "description": "Production yield and cost variance"
+    },
+    {
+      "code": "reports.profitability",
+      "module": "reports",
+      "action": "profitability",
+      "description": "Product contribution and margin report"
+    },
+    {
+      "code": "reports.export",
+      "module": "reports",
+      "action": "export",
+      "description": "Export reports (CSV/XLSX/PDF)"
+    },
+    {
+      "code": "catalog.view",
+      "module": "catalog",
+      "action": "view",
+      "description": "View products, variants, categories"
+    },
+    {
+      "code": "catalog.manage",
+      "module": "catalog",
+      "action": "manage",
+      "description": "Create/edit products, variants, categories"
+    },
+    {
+      "code": "catalog.price_change",
+      "module": "catalog",
+      "action": "price_change",
+      "description": "Change selling prices (audited, with reason)"
+    },
+    {
+      "code": "pos.access",
+      "module": "pos",
+      "action": "access",
+      "description": "Open the POS, cash sessions, customer lookup"
+    },
+    {
+      "code": "pos.cash_movement",
+      "module": "pos",
+      "action": "cash_movement",
+      "description": "Pay-in / pay-out from the cash drawer"
+    },
+    {
+      "code": "pos.sessions_view",
+      "module": "pos",
+      "action": "sessions_view",
+      "description": "View all cash sessions and variances"
+    },
+    {
+      "code": "pos.price_override",
+      "module": "pos",
+      "action": "price_override",
+      "description": "override a line price at the POS"
+    },
+    {
+      "code": "sales.create",
+      "module": "sales",
+      "action": "create",
+      "description": "Create, hold and complete sales"
+    },
+    {
+      "code": "sales.view",
+      "module": "sales",
+      "action": "view",
+      "description": "View sales (cashiers see only their own)"
+    },
+    {
+      "code": "sales.view_all",
+      "module": "sales",
+      "action": "view_all",
+      "description": "see every user's sales"
+    },
+    {
+      "code": "sales.collect_payment",
+      "module": "sales",
+      "action": "collect_payment",
+      "description": "Collect due payments on sales / customer accounts"
+    },
+    {
+      "code": "sales.discount_override",
+      "module": "sales",
+      "action": "discount_override",
+      "description": "discount above pos.maxDiscountPercent"
+    },
+    {
+      "code": "sales.refund",
+      "module": "sales",
+      "action": "refund",
+      "description": "Raise a refund / credit note"
+    },
+    {
+      "code": "sales.refund_approve",
+      "module": "sales",
+      "action": "refund_approve",
+      "description": "Approve refunds above threshold (not own)"
+    },
+    {
+      "code": "sales.cancel",
+      "module": "sales",
+      "action": "cancel",
+      "description": "Cancel a completed sale within the cancel window"
+    },
+    {
+      "code": "custom_orders.view",
+      "module": "custom_orders",
+      "action": "view",
+      "description": "View custom cake orders"
+    },
+    {
+      "code": "custom_orders.manage",
+      "module": "custom_orders",
+      "action": "manage",
+      "description": "Take, confirm, update custom orders"
+    },
+    {
+      "code": "custom_orders.cancel",
+      "module": "custom_orders",
+      "action": "cancel",
+      "description": "Cancel custom orders and refund/forfeit advances"
+    },
+    {
+      "code": "customers.view",
+      "module": "customers",
+      "action": "view",
+      "description": "View customer profiles and history"
+    },
+    {
+      "code": "customers.manage",
+      "module": "customers",
+      "action": "manage",
+      "description": "Create/edit customers, record feedback"
+    },
+    {
+      "code": "customers.manage_credit",
+      "module": "customers",
+      "action": "manage_credit",
+      "description": "enable credit and set credit limits"
+    },
+    {
+      "code": "customers.credit_view",
+      "module": "customers",
+      "action": "credit_view",
+      "description": "Customer account statements"
+    },
+    {
+      "code": "customers.loyalty_adjust",
+      "module": "customers",
+      "action": "loyalty_adjust",
+      "description": "Manual loyalty point adjustments"
+    },
+    {
+      "code": "customers.insights",
+      "module": "customers",
+      "action": "insights",
+      "description": "Customer segments and insights"
+    },
+    {
+      "code": "inventory.view",
+      "module": "inventory",
+      "action": "view",
+      "description": "Stock levels, batches, ledger, reservations"
+    },
+    {
+      "code": "inventory.manage_items",
+      "module": "inventory",
+      "action": "manage_items",
+      "description": "Create/edit stock items and reorder settings"
+    },
+    {
+      "code": "inventory.adjust",
+      "module": "inventory",
+      "action": "adjust",
+      "description": "Raise stock adjustments"
+    },
+    {
+      "code": "inventory.adjust_approve",
+      "module": "inventory",
+      "action": "adjust_approve",
+      "description": "Approve adjustments and stock-count variances"
+    },
+    {
+      "code": "inventory.count",
+      "module": "inventory",
+      "action": "count",
+      "description": "Physical stock counts"
+    },
+    {
+      "code": "inventory.opening_stock",
+      "module": "inventory",
+      "action": "opening_stock",
+      "description": "Record opening stock at go-live"
+    },
+    {
+      "code": "inventory.valuation",
+      "module": "inventory",
+      "action": "valuation",
+      "description": "Inventory valuation"
+    },
+    {
+      "code": "inventory.quarantine",
+      "module": "inventory",
+      "action": "quarantine",
+      "description": "Quarantine an unsafe/suspect batch (food safety, so broad)"
+    },
+    {
+      "code": "inventory.quarantine_release",
+      "module": "inventory",
+      "action": "quarantine_release",
+      "description": "Release a batch from quarantine"
+    },
+    {
+      "code": "inventory.dispose",
+      "module": "inventory",
+      "action": "dispose",
+      "description": "Dispose expired/unsafe stock"
+    },
+    {
+      "code": "inventory.transfer",
+      "module": "inventory",
+      "action": "transfer",
+      "description": "Inter-branch transfers (phase 7)"
+    },
+    {
+      "code": "wastage.view",
+      "module": "wastage",
+      "action": "view",
+      "description": "Wastage records and report"
+    },
+    {
+      "code": "wastage.record",
+      "module": "wastage",
+      "action": "record",
+      "description": "Record wastage (display, production, storage)"
+    },
+    {
+      "code": "wastage.approve",
+      "module": "wastage",
+      "action": "approve",
+      "description": "approve wastage above threshold"
+    },
+    {
+      "code": "purchase.view",
+      "module": "purchase",
+      "action": "view",
+      "description": "Suppliers, requisitions, POs, GRNs, price history"
+    },
+    {
+      "code": "suppliers.manage",
+      "module": "suppliers",
+      "action": "manage",
+      "description": "Create/edit suppliers and price lists"
+    },
+    {
+      "code": "purchase.requisition",
+      "module": "purchase",
+      "action": "requisition",
+      "description": "Raise purchase requisitions"
+    },
+    {
+      "code": "purchase.create",
+      "module": "purchase",
+      "action": "create",
+      "description": "Create/edit/submit/send purchase orders"
+    },
+    {
+      "code": "purchase.approve",
+      "module": "purchase",
+      "action": "approve",
+      "description": "Approve POs/requisitions, close short (not own)"
+    },
+    {
+      "code": "purchase.cancel",
+      "module": "purchase",
+      "action": "cancel",
+      "description": "Cancel purchase orders"
+    },
+    {
+      "code": "purchase.receive",
+      "module": "purchase",
+      "action": "receive",
+      "description": "Receive goods against a PO (GRN)"
+    },
+    {
+      "code": "purchase.receive_without_po",
+      "module": "purchase",
+      "action": "receive_without_po",
+      "description": "Direct receipt without PO"
+    },
+    {
+      "code": "purchase.return",
+      "module": "purchase",
+      "action": "return",
+      "description": "Supplier returns"
+    },
+    {
+      "code": "purchase.payables_view",
+      "module": "purchase",
+      "action": "payables_view",
+      "description": "Payables, aging, supplier statements"
+    },
+    {
+      "code": "purchase.pay",
+      "module": "purchase",
+      "action": "pay",
+      "description": "Record supplier payments"
+    },
+    {
+      "code": "purchase.pay_void",
+      "module": "purchase",
+      "action": "pay_void",
+      "description": "Void a supplier payment"
+    },
+    {
+      "code": "recipes.view",
+      "module": "recipes",
+      "action": "view",
+      "description": "View recipes and versions"
+    },
+    {
+      "code": "recipes.manage",
+      "module": "recipes",
+      "action": "manage",
+      "description": "Create recipes and draft versions"
+    },
+    {
+      "code": "recipes.approve",
+      "module": "recipes",
+      "action": "approve",
+      "description": "Activate a recipe version (changes costing)"
+    },
+    {
+      "code": "recipes.view_cost",
+      "module": "recipes",
+      "action": "view_cost",
+      "description": "Recipe costing"
+    },
+    {
+      "code": "production.view",
+      "module": "production",
+      "action": "view",
+      "description": "Production orders, batches, plan"
+    },
+    {
+      "code": "production.plan",
+      "module": "production",
+      "action": "plan",
+      "description": "Create/edit/submit production orders"
+    },
+    {
+      "code": "production.approve",
+      "module": "production",
+      "action": "approve",
+      "description": "Approve or cancel production orders"
+    },
+    {
+      "code": "production.execute",
+      "module": "production",
+      "action": "execute",
+      "description": "Start/complete production, record consumption and output"
+    },
+    {
+      "code": "production.reverse",
+      "module": "production",
+      "action": "reverse",
+      "description": "Reverse a completed production batch"
+    },
+    {
+      "code": "finance.view",
+      "module": "finance",
+      "action": "view",
+      "description": "Expenses, receivables, day closings, payment accounts"
+    },
+    {
+      "code": "finance.view_costs",
+      "module": "finance",
+      "action": "view_costs",
+      "description": "see unit costs/COGS/margins on sales screens"
+    },
+    {
+      "code": "finance.manage",
+      "module": "finance",
+      "action": "manage",
+      "description": "Manage payment accounts"
+    },
+    {
+      "code": "finance.expense_create",
+      "module": "finance",
+      "action": "expense_create",
+      "description": "Record expenses"
+    },
+    {
+      "code": "finance.expense_void",
+      "module": "finance",
+      "action": "expense_void",
+      "description": "Void expenses"
+    },
+    {
+      "code": "finance.reports",
+      "module": "finance",
+      "action": "reports",
+      "description": "P&L, cash flow, GST summary"
+    },
+    {
+      "code": "finance.day_close",
+      "module": "finance",
+      "action": "day_close",
+      "description": "Close the business day"
+    },
+    {
+      "code": "finance.day_reopen",
+      "module": "finance",
+      "action": "day_reopen",
+      "description": "Reopen a closed day"
+    },
+    {
+      "code": "ai.view",
+      "module": "ai",
+      "action": "view",
+      "description": "AI summary, recommendations, forecasts"
+    },
+    {
+      "code": "ai.chat",
+      "module": "ai",
+      "action": "chat",
+      "description": "Use the AI assistant (tools still check each permission)"
+    },
+    {
+      "code": "ai.financials",
+      "module": "ai",
+      "action": "financials",
+      "description": "AI profit analysis and product intelligence"
+    },
+    {
+      "code": "ai.review",
+      "module": "ai",
+      "action": "review",
+      "description": "Accept/reject AI recommendations"
+    },
+    {
+      "code": "ai.execute",
+      "module": "ai",
+      "action": "execute",
+      "description": "Turn an accepted recommendation into a draft document"
+    },
+    {
+      "code": "ai.admin",
+      "module": "ai",
+      "action": "admin",
+      "description": "AI performance and model accuracy"
+    }
+  ],
+  "grants": {
+    "OWNER": [
+      "ai.admin",
+      "ai.chat",
+      "ai.execute",
+      "ai.financials",
+      "ai.review",
+      "ai.view",
+      "audit.view",
+      "branches.manage",
+      "catalog.manage",
+      "catalog.price_change",
+      "catalog.view",
+      "custom_orders.cancel",
+      "custom_orders.manage",
+      "custom_orders.view",
+      "customers.credit_view",
+      "customers.insights",
+      "customers.loyalty_adjust",
+      "customers.manage",
+      "customers.manage_credit",
+      "customers.view",
+      "dashboard.financials",
+      "dashboard.view",
+      "finance.day_close",
+      "finance.day_reopen",
+      "finance.expense_create",
+      "finance.expense_void",
+      "finance.manage",
+      "finance.reports",
+      "finance.view",
+      "finance.view_costs",
+      "inventory.adjust",
+      "inventory.adjust_approve",
+      "inventory.count",
+      "inventory.dispose",
+      "inventory.manage_items",
+      "inventory.opening_stock",
+      "inventory.quarantine",
+      "inventory.quarantine_release",
+      "inventory.transfer",
+      "inventory.valuation",
+      "inventory.view",
+      "pos.access",
+      "pos.cash_movement",
+      "pos.price_override",
+      "pos.sessions_view",
+      "production.approve",
+      "production.execute",
+      "production.plan",
+      "production.reverse",
+      "production.view",
+      "purchase.approve",
+      "purchase.cancel",
+      "purchase.create",
+      "purchase.pay",
+      "purchase.pay_void",
+      "purchase.payables_view",
+      "purchase.receive",
+      "purchase.receive_without_po",
+      "purchase.requisition",
+      "purchase.return",
+      "purchase.view",
+      "recipes.approve",
+      "recipes.manage",
+      "recipes.view",
+      "recipes.view_cost",
+      "reports.export",
+      "reports.production",
+      "reports.profitability",
+      "reports.purchase",
+      "reports.sales",
+      "roles.manage",
+      "roles.view",
+      "sales.cancel",
+      "sales.collect_payment",
+      "sales.create",
+      "sales.discount_override",
+      "sales.refund",
+      "sales.refund_approve",
+      "sales.view",
+      "sales.view_all",
+      "settings.manage",
+      "settings.view",
+      "suppliers.manage",
+      "users.manage",
+      "users.view",
+      "wastage.approve",
+      "wastage.record",
+      "wastage.view"
+    ],
+    "MANAGER": [
+      "ai.chat",
+      "ai.execute",
+      "ai.review",
+      "ai.view",
+      "catalog.manage",
+      "catalog.view",
+      "custom_orders.cancel",
+      "custom_orders.manage",
+      "custom_orders.view",
+      "customers.credit_view",
+      "customers.insights",
+      "customers.loyalty_adjust",
+      "customers.manage",
+      "customers.view",
+      "dashboard.view",
+      "finance.day_close",
+      "finance.expense_create",
+      "finance.view",
+      "finance.view_costs",
+      "inventory.adjust",
+      "inventory.adjust_approve",
+      "inventory.count",
+      "inventory.dispose",
+      "inventory.manage_items",
+      "inventory.quarantine",
+      "inventory.quarantine_release",
+      "inventory.transfer",
+      "inventory.valuation",
+      "inventory.view",
+      "pos.access",
+      "pos.cash_movement",
+      "pos.price_override",
+      "pos.sessions_view",
+      "production.approve",
+      "production.execute",
+      "production.plan",
+      "production.reverse",
+      "production.view",
+      "purchase.approve",
+      "purchase.cancel",
+      "purchase.create",
+      "purchase.payables_view",
+      "purchase.receive",
+      "purchase.receive_without_po",
+      "purchase.requisition",
+      "purchase.return",
+      "purchase.view",
+      "recipes.manage",
+      "recipes.view",
+      "recipes.view_cost",
+      "reports.export",
+      "reports.production",
+      "reports.purchase",
+      "reports.sales",
+      "roles.view",
+      "sales.cancel",
+      "sales.collect_payment",
+      "sales.create",
+      "sales.discount_override",
+      "sales.refund",
+      "sales.refund_approve",
+      "sales.view",
+      "sales.view_all",
+      "settings.view",
+      "suppliers.manage",
+      "users.view",
+      "wastage.approve",
+      "wastage.record",
+      "wastage.view"
+    ],
+    "CASHIER": [
+      "catalog.view",
+      "custom_orders.manage",
+      "custom_orders.view",
+      "customers.manage",
+      "customers.view",
+      "pos.access",
+      "sales.collect_payment",
+      "sales.create",
+      "sales.refund",
+      "sales.view",
+      "wastage.record"
+    ],
+    "BAKER": [
+      "catalog.view",
+      "custom_orders.view",
+      "inventory.quarantine",
+      "inventory.view",
+      "production.execute",
+      "production.plan",
+      "production.view",
+      "purchase.requisition",
+      "recipes.manage",
+      "recipes.view",
+      "reports.production",
+      "wastage.record",
+      "wastage.view"
+    ],
+    "INVENTORY": [
+      "ai.view",
+      "catalog.view",
+      "inventory.adjust",
+      "inventory.count",
+      "inventory.dispose",
+      "inventory.manage_items",
+      "inventory.quarantine",
+      "inventory.transfer",
+      "inventory.view",
+      "production.view",
+      "purchase.receive",
+      "purchase.requisition",
+      "purchase.view",
+      "wastage.record",
+      "wastage.view"
+    ],
+    "PURCHASE_MANAGER": [
+      "ai.chat",
+      "ai.view",
+      "catalog.view",
+      "inventory.manage_items",
+      "inventory.view",
+      "purchase.cancel",
+      "purchase.create",
+      "purchase.payables_view",
+      "purchase.receive",
+      "purchase.requisition",
+      "purchase.return",
+      "purchase.view",
+      "reports.purchase",
+      "suppliers.manage"
+    ],
+    "ACCOUNTANT": [
+      "ai.chat",
+      "ai.financials",
+      "ai.view",
+      "audit.view",
+      "catalog.view",
+      "customers.credit_view",
+      "customers.manage_credit",
+      "customers.view",
+      "dashboard.financials",
+      "dashboard.view",
+      "finance.day_close",
+      "finance.expense_create",
+      "finance.expense_void",
+      "finance.manage",
+      "finance.reports",
+      "finance.view",
+      "finance.view_costs",
+      "inventory.valuation",
+      "inventory.view",
+      "pos.sessions_view",
+      "purchase.pay",
+      "purchase.payables_view",
+      "purchase.view",
+      "recipes.view_cost",
+      "reports.export",
+      "reports.profitability",
+      "reports.purchase",
+      "reports.sales",
+      "sales.collect_payment",
+      "sales.view",
+      "sales.view_all",
+      "wastage.view"
+    ]
+  },
+  "notificationRouting": {
+    "LOW_STOCK": [
+      "OWNER",
+      "MANAGER",
+      "INVENTORY",
+      "PURCHASE_MANAGER"
+    ],
+    "STOCKOUT_RISK": [
+      "OWNER",
+      "MANAGER",
+      "PURCHASE_MANAGER"
+    ],
+    "NEAR_EXPIRY": [
+      "MANAGER",
+      "INVENTORY",
+      "BAKER"
+    ],
+    "CRITICAL_EXPIRY": [
+      "OWNER",
+      "MANAGER",
+      "INVENTORY",
+      "BAKER"
+    ],
+    "EXPIRED_STOCK": [
+      "OWNER",
+      "MANAGER",
+      "INVENTORY"
+    ],
+    "PO_PENDING_APPROVAL": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "PO_OVERDUE": [
+      "MANAGER",
+      "PURCHASE_MANAGER"
+    ],
+    "PRODUCTION_SHORTAGE": [
+      "MANAGER",
+      "BAKER",
+      "PURCHASE_MANAGER"
+    ],
+    "WASTAGE_SPIKE": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "COST_VARIANCE": [
+      "OWNER",
+      "MANAGER",
+      "ACCOUNTANT"
+    ],
+    "SALES_DROP": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "UNUSUAL_EXPENSE": [
+      "OWNER",
+      "ACCOUNTANT"
+    ],
+    "MARGIN_DECREASE": [
+      "OWNER",
+      "ACCOUNTANT"
+    ],
+    "SUPPLIER_PAYMENT_DUE": [
+      "OWNER",
+      "ACCOUNTANT"
+    ],
+    "CUSTOM_ORDER_DUE": [
+      "MANAGER",
+      "CASHIER",
+      "BAKER"
+    ],
+    "CASH_VARIANCE": [
+      "OWNER",
+      "MANAGER",
+      "ACCOUNTANT"
+    ],
+    "AI_RECOMMENDATION": [
+      "OWNER",
+      "MANAGER"
+    ]
+  }
+}

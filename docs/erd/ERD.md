@@ -198,6 +198,7 @@ stateDiagram-v2
 | Inventory batch | `AVAILABLE ↔ QUARANTINED`; `AVAILABLE/QUARANTINED → EXPIRED` (daily job or on read past `expiry_at`); any → `DEPLETED` when `remaining_qty = 0`. `EXPIRED` and `QUARANTINED` stock can only leave through wastage/disposal or a supplier return. |
 | Custom order | `ENQUIRY → CONFIRMED (advance) → IN_PRODUCTION → READY → DELIVERED (final sale)`; `→ CANCELLED` (advance refund/forfeit per policy). |
 | Refund | `PENDING_APPROVAL → APPROVED → COMPLETED`, or `→ REJECTED`. Small refunds under a configured threshold skip straight to `COMPLETED`. |
+| Wastage record | Created `POSTED` (ledger row written) when the value is under `wastage.approvalThreshold` or the recorder holds `wastage.approve`. Otherwise `PENDING_APPROVAL → POSTED / REJECTED` by a different user. |
 | Stock adjustment | `DRAFT → PENDING_APPROVAL → APPROVED → POSTED`; `→ REJECTED/CANCELLED` |
 | AI recommendation | `PENDING → ACCEPTED → IN_PROGRESS → COMPLETED`; `PENDING → REJECTED`; `PENDING → EXPIRED` (past `valid_until`). Every change writes an `ai_recommendation_events` row. |
 | Cash session | `OPEN → CLOSED` (one open per register) |

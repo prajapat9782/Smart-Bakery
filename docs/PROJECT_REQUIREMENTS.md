@@ -88,6 +88,7 @@ Inventory valuation: **weighted average** initially, with batch-level cost trace
 | Layer | Technology |
 |---|---|
 | Frontend | React + TypeScript SPA, Tailwind CSS, **shadcn/ui**, TanStack Query, Recharts |
+| Mobile app | **Flutter** (Android / iOS), same API and permissions. Added on owner request, 02 Dec 2026 (`apps/mobile`) |
 | Backend | **NestJS** + TypeScript, modular monolith, REST `/api/v1` |
 | Database | **MySQL 8+**, **TypeORM** migrations, UUID PKs, DECIMAL(14,2) money, UTC storage |
 | Jobs / cache | Redis + BullMQ |
