@@ -9,8 +9,12 @@ export const COOKIE_CSRF = 'sb_csrf';
 
 const base = (config: AppConfig): CookieOptions => ({ secure: config.COOKIE_SECURE, sameSite: 'strict' });
 
-/** Web (cookie) mode: access + refresh in HttpOnly cookies, CSRF token readable by the SPA. */
-export function setSessionCookies(res: Response, config: AppConfig, tokens: IssuedTokens): void {
+/**
+ * Web (cookie) mode: access + refresh in HttpOnly cookies, CSRF token readable by the SPA.
+ * Pass the current CSRF value on refresh: the token stays the same for the whole session,
+ * so requests already in flight with it are not rejected when a refresh lands.
+ */
+export function setSessionCookies(res: Response, config: AppConfig, tokens: IssuedTokens, keepCsrf?: string): void {
   res.cookie(COOKIE_ACCESS, tokens.accessToken, { ...base(config), httpOnly: true, path: '/api', expires: tokens.accessExpiresAt });
   res.cookie(COOKIE_REFRESH, tokens.refreshToken, {
     ...base(config),
@@ -18,7 +22,7 @@ export function setSessionCookies(res: Response, config: AppConfig, tokens: Issu
     path: '/api/v1/auth',
     expires: tokens.refreshExpiresAt,
   });
-  res.cookie(COOKIE_CSRF, randomBytes(24).toString('base64url'), { ...base(config), httpOnly: false, path: '/', expires: tokens.refreshExpiresAt });
+  res.cookie(COOKIE_CSRF, keepCsrf ?? randomBytes(24).toString('base64url'), { ...base(config), httpOnly: false, path: '/', expires: tokens.refreshExpiresAt });
 }
 
 export function clearSessionCookies(res: Response, config: AppConfig): void {

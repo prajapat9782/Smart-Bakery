@@ -1,126 +1,141 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Smart Bakery AI — API (NestJS)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+REST API for the web app and the Flutter app. The contract is [`docs/api/openapi.yaml`](../../docs/api/openapi.yaml) (browse it in [`docs/api/api-reference.html`](../../docs/api/api-reference.html)).
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+**Status:** Phase 1 (Foundation) is implemented: sign-in, users, roles and permissions, branches, settings, payment accounts, units, taxes, categories, products and variants, stock items, audit log, health. The other phases' tables already exist in the database; their endpoints come phase by phase.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Run it locally with XAMPP (Windows)
 
-## Project setup
+### 1. Install once
 
-```bash
-$ npm install
-```
+| What | Why | Where |
+|---|---|---|
+| **XAMPP** | Provides the database (MariaDB, shown as "MySQL" in XAMPP) | apachefriends.org |
+| **Node.js 24 LTS** | Runs the API. It ships **npm 11**, which this project needs (npm 10.9 crashes installing it). | nodejs.org |
+| Git | Get the code | git-scm.com |
 
-## Compile and run the project
+You **don't** need XAMPP's Apache or PHP for the API. Start Apache only if you want phpMyAdmin.
+
+### 2. Start the database
+
+Open the **XAMPP Control Panel** and click **Start** next to **MySQL**.
+
+### 3. Configure
+
+Run these in a terminal (PowerShell) inside the repository. Go to the API folder:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cd apps/api
 ```
 
-## Run tests
+Install the packages:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Create your settings file from the example:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+copy .env.example .env
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Open `.env` in a text editor and set two values:
 
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+- `JWT_ACCESS_SECRET`: paste the output of the command below.
+- `SEED_OWNER_PASSWORD`: the first password for the owner account (at least 10 characters; you'll be asked to change it).
 
 ```bash
-$ npx @nestjs/observe link
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+The database settings in `.env.example` already match a fresh XAMPP install (`root`, no password, port 3306). If you set a root password in XAMPP, put it in `DB_PASSWORD`.
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+### 4. Create the database, tables and starting data
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```bash
+npm run db:setup
+```
 
-## Resources
+This builds the API, creates the `smart_bakery` database (utf8mb4), creates all 82 tables, and adds the starting data: roles and permissions, units, GST categories, the main branch, payment accounts, settings and the owner account. It's safe to run again; it never overwrites what you've changed.
 
-Check out a few resources that may come in handy when working with NestJS:
+### 5. Start the API
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+For development (restarts on code changes):
 
-## Support
+```bash
+npm run start:dev
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Check it at <http://localhost:3000/api/v1/health>. You should see `"status":"ok"`.
 
-## Stay in touch
+Sign in with the owner email and password from `.env`, either from the Flutter app (with `USE_MOCK=false`) or with any HTTP client:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+curl -X POST http://localhost:3000/api/v1/auth/login -H "Content-Type: application/json" -H "X-Client-Type: mobile" -d "{\"login\":\"owner@bakery.local\",\"password\":\"YOUR_PASSWORD\"}"
+```
 
-## License
+### Troubleshooting
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| You see | Fix |
+|---|---|
+| `connect ECONNREFUSED 127.0.0.1:3306` | MySQL isn't started in the XAMPP Control Panel (or uses another port: set `DB_PORT`). |
+| `Access denied for user 'root'` | Set `DB_PASSWORD` to your XAMPP root password. |
+| `Invalid configuration ... JWT_ACCESS_SECRET` | The secret is missing or shorter than 32 bytes. Generate one as shown above. |
+| `npm error Cannot read properties of null (reading 'edgesOut')` | Old npm. Install Node 24 LTS, or run `npm install -g npm@11`. |
+| `No owner user created` after the seed | Set `SEED_OWNER_PASSWORD` in `.env` and run `npm run db:seed` again. |
+| Flutter app on an Android emulator can't connect | Use `API_BASE_URL=http://10.0.2.2:3000/api/v1`. On a real phone, use your PC's LAN IP and allow port 3000 in Windows Firewall. |
+
+---
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run start:dev` | Run with auto-reload |
+| `npm run build` then `npm run start:prod` | Production build and run |
+| `npm run db:setup` | Build, create the database, migrate, seed |
+| `npm run db:migrate` | Apply pending migrations. `-- show` lists them; `-- revert` undoes the last one |
+| `npm run db:seed` | Insert missing starting data (safe to repeat) |
+| `npm test` | Unit tests and the API contract test (no database needed) |
+| `npm run test:e2e` | End-to-end tests against a real database. Uses a separate `smart_bakery_e2e` database, which it drops and recreates. |
+| `npm run lint` / `npm run typecheck` | Static checks |
+| `npm run schema:sync` | Copy `docs/erd/schema.sql` into the initial migration (after editing the schema) |
+
+---
+
+## How it's built
+
+```
+src/
+  main.ts, app.factory.ts, app.module.ts   bootstrap, global prefix /api/v1, CORS, guards, envelope
+  config/config.ts                         .env → validated config (fails fast with a clear message)
+  database/                                entities, data source (UTC sessions), migrations, seed
+  common/                                  error envelope + error codes, validation, request id, audit log
+  auth/                                    login, tokens, cookies/CSRF, AccessGuard (auth → branch → permission)
+  modules/                                 users, org (branches, settings, payment accounts), reference (units, taxes),
+                                           catalog (categories, products, variants, items), audit
+  contract.spec.ts                         every route checked against docs/api/openapi.yaml
+test/api.e2e-spec.ts                       end-to-end suite (real MySQL / MariaDB)
+```
+
+Rules the code follows (from the PRD and API contract):
+
+- **Same response shape everywhere:** `{ success, data, meta? }`, or `{ success:false, message, errorCode, details[], requestId }`. Database errors are translated (duplicate → `409 DUPLICATE`, row still in use → `409 CONFLICT`); internal errors never leak details.
+- **Money and quantities are strings** end to end (DECIMAL columns are never read as JavaScript floats).
+- **Times are UTC** in the database. Every connection runs `SET time_zone = '+00:00'`, because XAMPP's server uses your PC's local time (IST). Business dates are IST.
+- **Access control is enforced by one global guard,** in this order: sign-in (bearer for mobile, cookie + CSRF for web), then the `X-Branch-Id` branch check, then the route's permission (`docs/rbac/permissions.yaml`). Routes are closed unless marked `@Public()`.
+- **Sign-in:** argon2id hashes. Unknown logins take as long as wrong passwords. 5 failures lock the account for 15 minutes. Refresh tokens rotate, and a reused one revokes the whole session family.
+- **Writes that matter are audited** (`audit_logs`, in the same transaction). Updates use conditional `UPDATE`s (optimistic locking with `version` on variants) instead of read-then-save.
+
+### Database compatibility
+
+CI runs the full test suite on **MariaDB 10.4** (the version XAMPP ships) and **MySQL 8.0**, with the database server's clock set to IST like a PC. Use XAMPP for development and **MySQL 8 for production** (`DB_TYPE=mysql`).
+
+### Not in Phase 1 yet
+
+- **File uploads** (`/attachments`): waiting on the storage choice (local disk or S3-compatible). Phase 2.
+- **Idempotency keys:** added with the first money/stock endpoints (POS, goods receiving) in Phase 2.
+- **Redis:** not needed yet. Rate limits are kept in memory, so a single API process is the supported setup until Redis is added for background jobs.

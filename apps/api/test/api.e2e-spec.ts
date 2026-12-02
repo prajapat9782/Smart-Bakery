@@ -129,6 +129,9 @@ describe('auth: web cookie mode', () => {
 
     const refreshed = await agent.post(api('/auth/refresh')).set('X-CSRF-Token', csrf).send();
     expect(refreshed.status).toBe(200);
+    // The CSRF token stays the same for the session, so requests racing a refresh still pass.
+    const after = (refreshed.headers['set-cookie'] as unknown as string[]).join('\n');
+    expect(/sb_csrf=([^;]+)/.exec(after)?.[1]).toBe(csrf);
     const logout = await agent.post(api('/auth/logout')).set('X-CSRF-Token', csrf);
     expect(logout.status).toBe(204);
   });

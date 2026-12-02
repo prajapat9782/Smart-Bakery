@@ -6,7 +6,7 @@ import { forbidden, unauthenticated } from '../common/errors.js';
 import { uuid } from '../common/schemas.js';
 import { csrfValid } from './access.guard.js';
 import { AuthService } from './auth.service.js';
-import { clearSessionCookies, COOKIE_REFRESH, setSessionCookies } from './cookies.js';
+import { clearSessionCookies, COOKIE_CSRF, COOKIE_REFRESH, setSessionCookies } from './cookies.js';
 import { Auth, type AuthUser, Branch, Public, RequirePermission } from './decorators.js';
 import type { IssuedTokens } from './tokens.service.js';
 
@@ -90,7 +90,8 @@ export class AuthController {
     }
     if (!token) throw unauthenticated();
     const { user, tokens } = await this.auth.refresh(token, this.meta(req));
-    return this.respond(user, tokens, clientType, res);
+    const csrf = (req.cookies as Record<string, string> | undefined)?.[COOKIE_CSRF];
+    return this.respond(user, tokens, clientType, res, csrf);
   }
 
   @Branch('none')
@@ -122,7 +123,7 @@ export class AuthController {
     return { userAgent: req.header('user-agent'), ip: req.ip ?? null };
   }
 
-  private respond(user: unknown, tokens: IssuedTokens, clientType: ClientType, res: Response) {
+  private respond(user: unknown, tokens: IssuedTokens, clientType: ClientType, res: Response, keepCsrf?: string) {
     if (isMobile(clientType)) {
       return {
         user,
@@ -134,7 +135,7 @@ export class AuthController {
         },
       };
     }
-    setSessionCookies(res, this.config, tokens);
+    setSessionCookies(res, this.config, tokens, keepCsrf);
     return { user, tokens: null };
   }
 }
