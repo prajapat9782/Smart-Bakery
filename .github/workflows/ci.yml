@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
@@ -14,17 +13,84 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - run: pip install pyyaml
-      - name: Regenerate API spec, endpoint catalog, ERD diagrams, permission matrix
+      - name: Regenerate API spec, endpoint catalog, ERD diagrams, permission matrix, API schema copy
         run: |
           python3 docs/api/tools/build_openapi.py > docs/api/openapi.yaml
           python3 docs/api/tools/gen_endpoints.py docs/api/openapi.yaml > docs/api/ENDPOINTS.md
           python3 docs/erd/tools/sql_to_mermaid.py docs/erd/schema.sql > docs/erd/diagrams.md
           python3 docs/rbac/tools/gen_matrix.py
+          node apps/api/scripts/sync-schema.mjs
       - name: Fail if generated files were not committed
         run: git diff --exit-code
       - name: Lint OpenAPI
         run: npx --yes @redocly/cli@latest lint docs/api/openapi.yaml
+
+  api:
+    name: API on ${{ matrix.db.label }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          - { label: "MariaDB 10.4 (XAMPP)", image: "mariadb:10.4", type: mariadb }
+          - { label: "MySQL 8.0", image: "mysql:8.0", type: mysql }
+    services:
+      db:
+        image: ${{ matrix.db.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MARIADB_ROOT_PASSWORD: root
+          # Like a PC running XAMPP: the server clock is in IST, not UTC.
+          TZ: Asia/Kolkata
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_TYPE: ${{ matrix.db.type }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: root
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Unit + contract tests
+        run: npm test
+      - run: npm run build
+      - name: End-to-end tests (real database)
+        run: npm run test:e2e
+      - name: Smoke test the XAMPP setup commands
+        env:
+          DB_NAME: smart_bakery
+          JWT_ACCESS_SECRET: ci-secret-that-is-at-least-32-bytes-long!!
+          SEED_OWNER_EMAIL: owner@ci.test
+          SEED_OWNER_PASSWORD: Ci-Owner-Pass-1
+        run: |
+          npm run db:create
+          npm run db:migrate
+          npm run db:seed
+          npm run db:seed   # second run must be a no-op
+          node dist/main.js > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/v1/health && break; sleep 1; done
+          curl -sf -X POST http://localhost:3000/api/v1/auth/login -H 'Content-Type: application/json' -H 'X-Client-Type: mobile' \
+            -d '{"login":"owner@ci.test","password":"Ci-Owner-Pass-1"}' | grep -q '"accessToken"'
+          echo "login OK"
+      - if: failure()
+        run: cat server.log || true
 
   mobile:
     name: Flutter analyze & test

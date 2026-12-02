@@ -1181,9 +1181,9 @@ op("post", "/auth/login", "Auth", "Login", None, req=ref("LoginRequest"), res=re
    desc="Web: sets `sb_at`, `sb_rt` and `sb_csrf` cookies and returns `tokens: null`. Mobile: returns tokens in the body and sets no cookies. "
         "5 failed attempts lock the account for 15 min (ACCOUNT_LOCKED). Rate-limited per IP and login.",
    res_desc="Logged in")
-op("post", "/auth/pin-login", "Auth", "Quick POS user switch with PIN", None, req=ref("PinLoginRequest"), res=ref("LoginResult"),
+op("post", "/auth/pin-login", "Auth", "Quick POS user switch with PIN", "pos.access", req=ref("PinLoginRequest"), res=ref("LoginResult"),
    branch=True, auth=True, status=200, params=[P_CLIENT],
-   desc="Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter.")
+   desc="Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter. The target user must also hold `pos.access` in the branch.")
 op("post", "/auth/logout", "Auth", "Logout", None, branch=False, res_desc="Session revoked, cookies cleared",
    desc="Revokes the refresh-token family and clears cookies (web) / invalidates the bearer session (mobile).")
 op("post", "/auth/refresh", "Auth", "Refresh session", None, req=ref("RefreshRequest"), res=ref("LoginResult"), branch=False, auth=False,

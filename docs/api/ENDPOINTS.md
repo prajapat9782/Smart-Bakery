@@ -49,7 +49,7 @@ Login, sessions and current user (PRD §9.2).
 | Method | Path | Purpose | Permission | Phase |
 |---|---|---|---|---|
 | `POST` | `/auth/login` | Login | — | 1 Foundation |
-| `POST` | `/auth/pin-login` | Quick POS user switch with PIN | — | 1 Foundation |
+| `POST` | `/auth/pin-login` | Quick POS user switch with PIN | `pos.access` | 1 Foundation |
 | `POST` | `/auth/logout` | Logout | — | 1 Foundation |
 | `POST` | `/auth/refresh` | Refresh session | — | 1 Foundation |
 | `GET` | `/auth/me` | Current user | — | 1 Foundation |

@@ -156,7 +156,10 @@ paths:
       - Auth
       summary: Quick POS user switch with PIN
       operationId: postAuthPinLogin
-      description: Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter.
+      description: |-
+        Allowed only from a session that already has `pos.access`; switches the active cashier on a shared counter. The target user must also hold `pos.access` in the branch.
+
+        **Permission:** `pos.access`
       parameters:
       - $ref: '#/components/parameters/BranchHeader'
       - $ref: '#/components/parameters/ClientType'
@@ -188,6 +191,7 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+      x-permission: pos.access
       x-phase: 1
   /auth/logout:
     post:

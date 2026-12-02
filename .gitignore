@@ -17,3 +17,7 @@ coverage/
 # python
 __pycache__/
 *.pyc
+
+# flutter / api build output
+apps/api/dist/
+*.tsbuildinfo
