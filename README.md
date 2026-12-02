@@ -10,7 +10,7 @@ Single outlet at launch, multi-branch ready.
 |---|---|
 | [`docs/`](docs/README.md) | Phase 0 design: requirements, ERD + MySQL schema, OpenAPI contract, role × permission matrix, wireframes |
 | [`apps/mobile/`](apps/mobile/README.md) | **Flutter app** (Android / iOS / web) for owners, managers and floor staff. Runs today in demo mode. |
-| `apps/api/` | NestJS API (phase 1, not started) |
+| [`apps/api/`](apps/api/README.md) | **NestJS API**: Phase 1 done (auth, roles & permissions, branches, settings, catalog, items, audit). Runs on XAMPP (MariaDB) or MySQL 8. |
 | `apps/web/` | React web app (phase 1, not started) |
 
 ## Stack
@@ -24,7 +24,11 @@ Single outlet at launch, multi-branch ready.
 | AI | LLM through backend tool-calling; forecasting service |
 | Deploy | Docker + Nginx |
 
-## Quick start (mobile demo)
+## Quick start
+
+API on XAMPP: follow [apps/api/README.md](apps/api/README.md) (start MySQL in XAMPP → `npm install` → `npm run db:setup` → `npm run start:dev`).
+
+Mobile demo (no backend needed):
 
 ```bash
 cd apps/mobile && flutter pub get && flutter run
